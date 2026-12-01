@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Maple Planet · Korean Quick Chat</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;
+  --text:#edf3ff;--muted:#9eacc5;--accent:#8b7cff;--accent2:#55d6be;
+  --gold:#ffd479;--good:#4adea5;--shadow:0 18px 50px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24204b 0,transparent 34%),radial-gradient(ellipse at 100% 15%,#123b46 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:34px 20px 64px}
+.hero{position:relative;overflow:hidden;border:1px solid #384367;border-radius:26px;padding:30px;background:linear-gradient(120deg,rgba(139,124,255,.22),rgba(85,214,190,.09)),#121a2d;box-shadow:var(--shadow)}
+.eyebrow{color:#bcb3ff;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
+.hero p{color:#bdc9df;max-width:650px;margin:10px 0 0}
+.hero-mark{position:absolute;right:28px;top:20px;font-size:76px;opacity:.13;transform:rotate(-12deg);pointer-events:none}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:#111a2c;color:var(--text);padding:0 15px 0 43px;font:inherit;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff25}
+.search span{position:absolute;left:15px;top:11px;color:var(--muted);font-size:19px}
+.btn{border:1px solid var(--line);background:#1a2540;color:var(--text);border-radius:12px;padding:11px 15px;font:700 13px inherit;cursor:pointer;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:#8275f4;background:#252f50}
+.btn.primary{background:linear-gradient(135deg,#7868f5,#5b9fdf);border:0;color:white}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.tab{border:1px solid var(--line);background:#111a2c;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer;font:600 13px inherit}
+.tab.active{background:#302b5e;border-color:#8074ed;color:#fff}
+.section{margin:26px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section h2{font-size:19px;margin:0}
+.section-sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.phrase{background:linear-gradient(145deg,#17223a,#111a2c);border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;align-items:center;gap:14px;min-width:0;transition:.18s}
+.phrase:hover{border-color:#655ed0;transform:translateY(-1px)}
+.phrase-main{flex:1;min-width:0}
+.korean{font-size:19px;font-weight:800;letter-spacing:.01em;overflow-wrap:anywhere}
+.meaning{color:#c1cce0;font-size:13px;margin-top:3px}
+.note{color:#8798b6;font-size:11px;margin-top:4px}
+.copy{flex:none;border:1px solid #3a4968;background:#202c46;color:#e9edff;border-radius:10px;padding:9px 11px;cursor:pointer;font-weight:700;font-size:12px}
+.copy:hover{background:#343d69;border-color:#8175ee}
+.copy.done{background:#174a40;border-color:#2b9c7e;color:#a9ffdf}
+.empty{display:none;text-align:center;color:var(--muted);padding:35px;border:1px dashed var(--line);border-radius:16px}
+.tip{margin-top:28px;padding:17px 19px;border:1px solid #3b4568;background:#171d35;border-radius:16px;color:#c5cfe2}
+.tip strong{color:#fff}
+.footer{text-align:center;color:#74839f;font-size:12px;margin-top:30px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8fff7;color:#10372e;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:var(--shadow);transition:.2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:680px){.wrap{padding:18px 13px 45px}.hero{padding:23px 20px}.hero-mark{font-size:54px;right:15px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.phrase{padding:13px}.korean{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-mark">🍁</div>
+    <div class="eyebrow">MAPLE PLANET · QUICK CHAT</div>
+    <h1>한국어 Quick Chat</h1>
+    <p>Bộ câu tiếng Hàn dùng nhanh trong Maple Planet. Tìm câu, lọc theo tình huống và nhấn <b>Copy</b> để gửi ngay trong game.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Tìm tiếng Hàn hoặc nghĩa tiếng Việt..." autocomplete="off"></div>
+    <button class="btn primary" id="copyAll">Copy tất cả câu đang hiển thị</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-filter="all">Tất cả</button>
+    <button class="tab" data-filter="congrats">Chúc mừng</button>
+    <button class="tab" data-filter="thanks">Cảm ơn / Buff</button>
+    <button class="tab" data-filter="reaction">Phản ứng nhanh</button>
+    <button class="tab" data-filter="conversation">Trò chuyện</button>
+    <button class="tab" data-filter="hunting">Tranh bãi săn</button>
+    <button class="tab" data-filter="party">Party / Boss</button>
+    <button class="tab" data-filter="macro">Macro</button>
+    <button class="tab" data-filter="privacy">Giữ riêng tư</button>
+    <button class="tab" data-filter="friendly">Thân thiện</button>
+  </nav>
+
+  <main id="content"></main>
+  <div class="empty" id="empty">Không tìm thấy câu phù hợp. Thử từ khóa khác nhé.</div>
+
+  <aside class="tip">
+    <strong>Mẹo chat trong game:</strong> <b>ㅊㅋ</b> là cách viết tắt của 축하 (chúc mừng), <b>ㄳ</b> là viết tắt của 감사 (cảm ơn), <b>ㅋㅋ</b> biểu thị tiếng cười và <b>ㅠㅠ</b> biểu thị buồn/tiếc. Dùng câu ngắn thường tiện hơn khi đang chơi.
+    <br><br>
+    <strong>Lưu ý:</strong> Các câu được viết theo phong cách chat game thân thiện. Khi bị hỏi quốc tịch, bạn có thể giữ riêng tư mà không cần nhận mình là người Hàn. Khi bị hỏi về macro, chỉ dùng câu khẳng định không dùng macro nếu điều đó đúng với cách bạn chơi; hãy tuân thủ quy định của Maple Planet.
+  </aside>
+  <div class="footer">Made for Maple Planet players · Hoạt động offline · Không cần cài đặt thư viện</div>
+</div>
+<div class="toast" id="toast">Đã copy!</div>
+<script>
+const groups = [
+ {id:"congrats",title:"🎉 Chúc mừng lên cấp · Congratulations",sub:"Những câu hợp văn hóa chúc mừng trong Maple",items:[
+  ["렙업 축하해요!! 🎉","Chúc mừng lên cấp!!","Lịch sự, thân thiện · 렙업 = 레벨업"],
+  ["렙업 ㅊㅋㅊㅋ","Chúc mừng lên cấp!","Ngắn gọn, kiểu chat game"],
+  ["ㅊㅋㅊㅋ","Chúc mừng!","Viết tắt thân mật của 축하축하"],
+  ["축하해요!","Chúc mừng nhé!","Thân thiện, lịch sự vừa phải"],
+  ["축하합니다!","Xin chúc mừng!","Lịch sự hơn"],
+  ["축하해!","Chúc mừng!","Thân mật với bạn bè"],
+  ["레벨업 축하!!","Chúc mừng Level Up!!","Nhiệt tình"],
+  ["오 렙업했네요 ㅋㅋ","Ồ, lên cấp rồi haha","Phản ứng tự nhiên"],
+  ["와 벌써 렙업했네요 ㄷㄷ","Wow, lên cấp nhanh vậy!","ㄷㄷ = ngạc nhiên/thán phục"]
+ ]},
+ {id:"thanks",title:"🙏 Cảm ơn · Buff · Được giúp đỡ",sub:"Dùng khi người khác buff, hỗ trợ hoặc tặng đồ",items:[
+  ["버프 감사합니다!","Cảm ơn vì buff nhé!","Lịch sự, phù hợp với người lạ"],
+  ["버프 고마워요 ㅎㅎ","Cảm ơn buff nhé hehe","Thân thiện"],
+  ["버프 잘 받았어요!","Mình nhận buff rồi, cảm ơn!","Khi buff đã được áp dụng"],
+  ["버프 감사해요!!","Cảm ơn buff nhiều nhé!","Thân thiện, nhiệt tình"],
+  ["버프 ㄳㄳ","Cảm ơn buff nha","Viết tắt rất ngắn, thân mật"],
+  ["정말 감사합니다!","Thật sự cảm ơn!","Cảm ơn chân thành"],
+  ["고마워요 ㅎㅎ","Cảm ơn nhé hehe","Thân thiện"],
+  ["덕분에 살았어요 ㅋㅋ","Nhờ bạn mà sống sót rồi haha","Khi được cứu/hỗ trợ"],
+  ["잘 쓰겠습니다!","Mình sẽ dùng tốt nhé!","Khi được tặng vật phẩm"],
+  ["너무 친절하시네요!","Bạn tốt bụng quá!","Khen người giúp mình"]
+ ]},
+ {id:"reaction",title:"⚡ Phản ứng nhanh · Cảm xúc",sub:"Những phản ứng ngắn, thường thấy trong chat game",items:[
+  ["ㅋㅋㅋㅋ","Hahaha / LOL","Tiếng cười phổ biến"],
+  ["ㅎㅎㅎㅎ","Hehehe","Nhẹ nhàng, thân thiện"],
+  ["헐","Trời ơi / What!","Ngạc nhiên"],
+  ["헐 ㅋㅋ","Trời ơi haha","Ngạc nhiên vui vẻ"],
+  ["대박!","Đỉnh thật! / Ghê thật!","Thán phục"],
+  ["와!","Wow!","Ngạc nhiên"],
+  ["진짜?","Thật á?","Thân mật"],
+  ["진짜요?","Thật sao?","Lịch sự hơn"],
+  ["ㄹㅇ?","Thật luôn?","Viết tắt của 리얼?"],
+  ["미쳤다!","Đỉnh/khủng thật!","Cảm thán mạnh, tùy ngữ cảnh"],
+  ["아깝다 ㅠㅠ","Tiếc quá","ㅠㅠ biểu thị buồn/tiếc"],
+  ["슬프다 ㅠㅠ","Buồn quá","Thân mật"],
+  ["좋다!","Tuyệt!","Phản ứng tích cực"],
+  ["인정 ㅋㅋ","Công nhận haha","Đồng tình"],
+  ["그러게요 ㅋㅋ","Đúng vậy haha","Đồng tình thân thiện"],
+  ["그렇네요!","Đúng là vậy!","Lịch sự vừa phải"],
+  ["개웃기네 ㅋㅋ","Buồn cười thật haha","Rất suồng sã; chỉ dùng với bạn thân"]
+ ]},
+ {id:"conversation",title:"💬 Trò chuyện hằng ngày",sub:"Chào hỏi, trả lời và phản hồi người chơi khác",items:[
+  ["안녕하세요!","Xin chào!","Lịch sự"],
+  ["네네 ㅎㅎ","Vâng vâng hehe","Thân thiện"],
+  ["응!","Ừ!","Thân mật"],
+  ["아 맞아요!","À đúng rồi!","Tự nhiên"],
+  ["맞아요!","Đúng rồi!","Lịch sự vừa phải"],
+  ["맞아 ㅋㅋ","Đúng haha","Thân mật"],
+  ["아니요","Không","Lịch sự"],
+  ["그런가요?","Vậy sao?","Lịch sự"],
+  ["그렇구나","Ra là vậy","Thân mật"],
+  ["알겠어요","Mình hiểu rồi","Lịch sự vừa phải"],
+  ["몰랐어요","Mình không biết","Lịch sự vừa phải"],
+  ["잘 모르겠네요 ㅠㅠ","Mình không rõ lắm","Nhẹ nhàng"],
+  ["확인해 볼게요","Để mình kiểm tra","Tự nhiên"],
+  ["잠시만요!","Chờ chút nhé!","Rất hữu ích"],
+  ["잠깐만요 ㅎㅎ","Chờ mình chút hehe","Thân thiện"],
+  ["괜찮아요","Không sao đâu","Lịch sự vừa phải"],
+  ["먼저 갈게요~","Mình đi trước nhé~","Rời party/kết thúc trò chuyện"],
+  ["잘 자요!","Ngủ ngon nhé!","Khi chào tạm biệt buổi tối"]
+ ]},
+ {id:"hunting",title:"🗺️ Tranh bãi săn · Đổi channel",sub:"Câu lịch sự nhưng rõ ràng khi có người vào cùng bãi hoặc tranh chỗ train",items:[
+  ["제가 먼저 와 있었어요.","Mình đến đây trước rồi.","Nói rõ bạn đã có mặt trước đó"],
+  ["제가 먼저 사냥하고 있었어요.","Mình đã săn ở đây trước rồi.","Tự nhiên, đúng ngữ cảnh bãi săn"],
+  ["혹시 다른 채널로 가 주실 수 있을까요?","Bạn có thể chuyển sang channel khác được không?","Lịch sự, mềm mỏng"],
+  ["다른 채널로 이동 부탁드려요.","Phiền bạn chuyển sang channel khác nhé.","Lịch sự nhưng dứt khoát"],
+  ["제가 먼저 자리 잡고 있었는데요.","Mình đã chiếm chỗ này trước rồi.","Nhắc nhẹ rằng bạn đến trước"],
+  ["여기서 사냥 중이었어요.","Mình đang săn ở đây.","Giải thích tình huống"],
+  ["자리 겹치는 것 같네요.","Có vẻ chúng ta đang trùng bãi rồi.","Trung lập, tránh căng thẳng"],
+  ["다른 채널에서 사냥해 주시면 감사하겠습니다.","Mong bạn săn ở channel khác giúp mình nhé.","Trang trọng, lịch sự"],
+  ["아, 그러셨군요. 제가 다른 채널로 갈게요.","À, vậy sao. Mình sẽ chuyển sang channel khác.","Nhường bãi khi đối phương nói họ đến trước"],
+  ["서로 다른 채널에서 사냥하는 게 좋을 것 같아요.","Có lẽ chúng ta nên săn ở hai channel khác nhau.","Đề nghị giải quyết nhẹ nhàng"],
+  ["싸우려는 건 아니고, 제가 먼저 사냥하고 있었어요.","Mình không có ý gây sự, chỉ là mình đã săn ở đây trước.","Khi cuộc trò chuyện bắt đầu căng thẳng"]
+ ]},
+ {id:"party",title:"⚔️ Party · Săn quái · Boss",sub:"Rủ party, phối hợp và kết thúc chuyến săn",items:[
+  ["같이 가요!","Đi cùng nhé!","Thân thiện"],
+  ["같이 가실래요?","Bạn muốn đi cùng không?","Lịch sự"],
+  ["파티 가능해요?","Có thể lập party không?","Hỏi xin party"],
+  ["파티 구하시나요?","Bạn đang tìm party à?","Hỏi người khác"],
+  ["자리 있나요?","Còn chỗ không?","Hỏi chỗ train/party"],
+  ["저도 갈게요!","Mình cũng đi!","Thân thiện"],
+  ["보스 잡으러 가요?","Đi đánh boss không?","Rủ đánh boss"],
+  ["도와주세요!","Giúp mình với!","Nhờ hỗ trợ"],
+  ["잠깐 기다려 주세요","Chờ mình một chút nhé","Lịch sự"],
+  ["준비됐어요!","Mình sẵn sàng rồi!","Báo đã chuẩn bị xong"],
+  ["수고하셨습니다!","Mọi người vất vả rồi!","Sau khi săn boss/party"],
+  ["수고하셨어요!","Bạn đã vất vả rồi!","Thân thiện, lịch sự"],
+  ["잘했어요!","Làm tốt lắm!","Khen người khác"],
+  ["다음에 또 같이 해요!","Lần sau lại chơi cùng nhé!","Kết thúc tích cực"]
+ ]},
+ {id:"macro",title:"🛡️ Khi bị hỏi về macro",sub:"Trả lời bình tĩnh, rõ ràng; chỉ chọn câu đúng với cách bạn đang chơi",items:[
+  ["매크로 사용 안 해요.","Mình không dùng macro.","Chỉ dùng nếu đúng sự thật"],
+  ["직접 플레이하고 있어요.","Mình đang tự chơi trực tiếp.","Chỉ dùng nếu bạn thật sự tự điều khiển"],
+  ["매크로 아니에요. 직접 조작 중이에요.","Không phải macro đâu. Mình đang tự thao tác.","Chỉ dùng nếu đúng sự thật"],
+  ["왜 그렇게 생각하세요?","Sao bạn lại nghĩ vậy?","Hỏi lại bình tĩnh, không gây hấn"],
+  ["오해하신 것 같아요.","Có vẻ bạn hiểu nhầm rồi.","Nhẹ nhàng, không tranh cãi"],
+  ["필요하면 영상으로 확인하셔도 돼요.","Nếu cần thì bạn có thể kiểm tra bằng video.","Chỉ đề nghị nếu bạn sẵn sàng chứng minh"],
+  ["운영 정책을 확인해 볼게요.","Mình sẽ kiểm tra quy định của nhà phát hành.","Khi chưa rõ macro/tool nào bị cấm"]
+ ]},
+ {id:"privacy",title:"🔒 Giữ riêng tư · Câu hỏi cá nhân",sub:"Từ chối lịch sự, không cần bịa thông tin cá nhân",items:[
+  ["개인적인 정보는 잘 공개하지 않아요 ㅎㅎ","Mình không thường chia sẻ thông tin cá nhân hehe","Từ chối nhẹ nhàng"],
+  ["그건 비밀이에요 ㅋㅋ","Cái đó là bí mật haha","Dùng khi không muốn trả lời"],
+  ["그냥 게임만 즐기고 있어요 ㅎㅎ","Mình chỉ đang tận hưởng trò chơi thôi hehe","Chuyển chủ đề về game"],
+  ["게임에서 편하게 지내요 ㅎㅎ","Cứ thoải mái chơi game nhé hehe","Giữ cuộc trò chuyện nhẹ nhàng"],
+  ["죄송하지만 그런 얘기는 잘 안 해요","Xin lỗi, mình không thường nói về chuyện đó","Từ chối rõ ràng, lịch sự"],
+  ["국적은 개인적인 정보라서 공개하고 싶지 않아요.","Quốc tịch là thông tin cá nhân nên mình không muốn chia sẻ.","Trả lời trực tiếp nhưng giữ riêng tư"],
+  ["그냥 편하게 게임 얘기해요 ㅎㅎ","Cứ thoải mái nói chuyện game thôi nhé hehe.","Chuyển chủ đề về game"],
+  ["한국 사람인지보다 게임을 같이 즐기는 게 중요하죠 ㅎㅎ","Quan trọng là cùng vui vẻ chơi game hơn là mình là người nước nào hehe.","Tránh xác nhận hoặc phủ nhận quốc tịch"]
+ ]},
+ {id:"friendly",title:"🌟 Thân thiện · Tạo thiện cảm",sub:"Khen ngợi, làm quen và giữ liên lạc",items:[
+  ["너무 귀여워요 ㅋㅋ","Dễ thương quá haha","Khen nhân vật/trang phục"],
+  ["멋있어요!","Ngầu quá!","Khen người chơi/trang bị"],
+  ["센스 좋으시네요!","Bạn tinh tế thật!","Khen cách xử lý"],
+  ["재밌어요 ㅋㅋ","Vui thật haha","Tự nhiên"],
+  ["저도 그렇게 생각해요","Mình cũng nghĩ vậy","Đồng tình"],
+  ["같이 놀아요!","Chơi cùng nhau nhé!","Thân thiện"],
+  ["만나서 반가워요!","Rất vui được gặp bạn!","Làm quen"],
+  ["친하게 지내요!","Mình hãy làm bạn nhé!","Thân thiện"],
+  ["오늘 재밌었어요 ㅎㅎ","Hôm nay vui thật hehe","Sau khi chơi cùng"],
+  ["다음에 또 봐요!","Hẹn gặp lại lần sau!","Tạm biệt"],
+  ["사랑해요 ❤️","Yêu bạn ❤️","Chỉ dùng trong ngữ cảnh thân thiết/đùa vui"]
+ ]}
+];
+
+const content=document.getElementById('content');
+const search=document.getElementById('search');
+const empty=document.getElementById('empty');
+let active='all';
+function norm(s){return s.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function render(){
+  const q=norm(search.value.trim());
+  content.innerHTML='';
+  let count=0;
+  groups.filter(g=>active==='all'||g.id===active).forEach(g=>{
+    const items=g.items.filter(it=>!q||norm(it.join(' ')).includes(q));
+    if(!items.length)return;
+    count+=items.length;
+    const sec=document.createElement('section');sec.className='section';
+    const head=document.createElement('div');head.className='section-head';
+    head.innerHTML=`<div><h2>${g.title}</h2><div class="section-sub">${g.sub}</div></div><div class="section-sub">${items.length} câu</div>`;
+    const grid=document.createElement('div');grid.className='grid';
+    items.forEach(it=>{
+      const card=document.createElement('article');card.className='phrase';
+      const main=document.createElement('div');main.className='phrase-main';
+      const ko=document.createElement('div');ko.className='korean';ko.textContent=it[0];
+      const vi=document.createElement('div');vi.className='meaning';vi.textContent=it[1];
+      const note=document.createElement('div');note.className='note';note.textContent=it[2]||'';
+      main.append(ko,vi,note);
+      const btn=document.createElement('button');btn.className='copy';btn.textContent='Copy';
+      btn.addEventListener('click',()=>copyText(it[0],btn));
+      card.append(main,btn);grid.append(card);
+    });
+    sec.append(head,grid);content.append(sec);
+  });
+  empty.style.display=count?'none':'block';
+}
+async function copyText(text,btn){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  if(btn){btn.textContent='Đã copy ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done')},1300)}
+  const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1300);
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-filter]');if(!b)return;
+  active=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();
+});
+search.addEventListener('input',render);
+document.getElementById('copyAll').addEventListener('click',()=>{
+  const q=norm(search.value.trim());let lines=[];
+  groups.filter(g=>active==='all'||g.id===active).forEach(g=>g.items.filter(it=>!q||norm(it.join(' ')).includes(q)).forEach(it=>lines.push(it[0])));
+  if(lines.length)copyText(lines.join('\n'));
+});
+render();
+</script>
+</body>
+</html>
