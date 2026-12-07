@@ -634,7 +634,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 .floating-nav::before{
  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
  pointer-events:none!important;
- width:220px!important;height:176px!important;left:-72px!important;top:62px!important;
+ width:220px!important;height:176px!important;left:-66px!important;top:62px!important;
  background:url('./assets/maple-leaf-rotated.svg') center/100% 100% no-repeat!important;
  transform:rotate(90deg) scaleX(-1) scale(.88)!important;transform-origin:center center!important;
  filter:drop-shadow(0 7px 10px rgba(0,0,0,.46))!important;
@@ -652,11 +652,11 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  box-shadow:0 4px 10px rgba(0,0,0,.42),inset 0 1px 4px rgba(255,255,255,.16)!important;
 }
 .floating-nav button img{width:30px!important;height:30px!important;object-fit:contain!important}
-/* Four shortcuts fan along a left-facing vertical arc, following the leaf backing. */
-.floating-nav button:nth-child(1){left:52px!important;top:28px!important}
-.floating-nav button:nth-child(2){left:16px!important;top:90px!important}
-.floating-nav button:nth-child(3){left:16px!important;top:166px!important}
-.floating-nav button:nth-child(4){left:52px!important;top:228px!important}
+/* Four shortcuts follow a pronounced outward-bowing vertical arc on the leaf. */
+.floating-nav button:nth-child(1){left:66px!important;top:28px!important}
+.floating-nav button:nth-child(2){left:8px!important;top:90px!important}
+.floating-nav button:nth-child(3){left:8px!important;top:166px!important}
+.floating-nav button:nth-child(4){left:66px!important;top:228px!important}
 .nav-orb-trigger{
  position:absolute!important;width:64px!important;height:64px!important;
  right:4px!important;top:118px!important;display:grid!important;place-items:center!important;
@@ -693,10 +693,10 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
   top:50%!important;transform:translate(0,-50%) scale(.78)!important;
  }
  .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(.94)!important}
- .floating-nav button:nth-child(1){left:52px!important;top:28px!important}
- .floating-nav button:nth-child(2){left:16px!important;top:90px!important}
- .floating-nav button:nth-child(3){left:16px!important;top:166px!important}
- .floating-nav button:nth-child(4){left:52px!important;top:228px!important}
+ .floating-nav button:nth-child(1){left:66px!important;top:28px!important}
+ .floating-nav button:nth-child(2){left:8px!important;top:90px!important}
+ .floating-nav button:nth-child(3){left:8px!important;top:166px!important}
+ .floating-nav button:nth-child(4){left:66px!important;top:228px!important}
  .nav-orb-trigger{width:58px!important;height:58px!important;right:5px!important;top:121px!important}
  .nav-orb-trigger img{width:36px!important;height:36px!important}
 }
@@ -770,7 +770,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 </div>
 
 <div class="nav-orb-wrap" id="navOrbWrap">
- <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator"><img src="https://maplestory.io/api/KMS/384/item/4001126/icon?resize=2" alt="MapleStory in-game Maple Leaf icon"></button>
+ <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" ><img src="https://maplestory.io/api/KMS/384/item/4001126/icon?resize=2" alt="MapleStory in-game Maple Leaf icon"></button>
  <nav class="floating-nav" aria-label="Điều hướng nhanh">
   <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000005/icon?resize=2" alt=""></button>
   <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
