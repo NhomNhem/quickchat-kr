@@ -214,9 +214,9 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 <aside class="quick-dock" id="quickDock">
  <div class="quick-dock-head" id="quickDockHead"><strong>⚡ QUICK CHAT · COPY NHANH</strong><button type="button" id="quickDockToggle" aria-label="Thu gọn quick chat">−</button></div>
  <div class="quick-dock-body">
-  <button class="quick-chip" type="button" data-quicktext="ㅋㅋㅋㅋ">ㅋㅋㅋㅋ< span></span><span>hahaha</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㅋㅋㅋㅋ">ㅋㅋㅋㅋ<span>hahaha</span></button>
   <button class="quick-chip" type="button" data-quicktext="ㅎㅎㅎㅎ">ㅎㅎㅎㅎ<span>hehehe</span></button>
-  <button class="quick-chip" type="button" data-quicktext="ㄱㅅㄱㅅ">ㄱㅅㄱㅅ< span></span><span>thanks</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㄱㅅㄱㅅ">ㄱㅅㄱㅅ<span>thanks</span></button>
   <button class="quick-chip" type="button" data-quicktext="축하해요~">축하해요~<span>grats</span></button>
   <button class="quick-chip" type="button" data-quicktext="ㅇㅋ">ㅇㅋ<span>OK</span></button>
   <button class="quick-chip" type="button" data-quicktext="ㄴㄴ">ㄴㄴ<span>no</span></button>
@@ -471,7 +471,7 @@ document.getElementById('toolTabs').addEventListener('click',e=>{const b=e.targe
 function activateTool(name){
  const tab=document.querySelector('[data-tool="'+name+'"]');
  if(tab)tab.click();
- const target=name==='quick'?document.getElementById('tabs'):document.getElementById('companion');
+ const target=name==='quick'?document.getElementById('tabs'):document.getElementById('pane-'+name);
  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelector('.floating-nav').addEventListener('click',e=>{
@@ -483,11 +483,9 @@ document.querySelector('.floating-nav').addEventListener('click',e=>{
  }else activateTool(name);
 });
 document.getElementById('quickDockHead').addEventListener('click',e=>{
- if(e.target.closest('button')||e.target===e.currentTarget){
-  const dock=document.getElementById('quickDock');
-  dock.classList.toggle('collapsed');
-  document.getElementById('quickDockToggle').textContent=dock.classList.contains('collapsed')?'+':'−';
- }
+ const dock=document.getElementById('quickDock');
+ dock.classList.toggle('collapsed');
+ document.getElementById('quickDockToggle').textContent=dock.classList.contains('collapsed')?'+':'−';
 });
 document.getElementById('quickDock').addEventListener('click',e=>{
  const b=e.target.closest('[data-quicktext]');if(!b)return;
