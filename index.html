@@ -616,9 +616,9 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 }
 
 
-/* Vertical fan: rotate the leaf plaque as a whole, keep its source artwork at native 206x140 */
+/* Horizontal fan: turn the leaf plaque 90deg to the left and rotate the icon arc with it */
 .floating-nav{
- width:140px!important;height:206px!important;
+ width:206px!important;height:140px!important;
  right:42px!important;top:50%!important;
  transform:translate(22px,-50%) scale(.78)!important;
  transform-origin:right center!important;
@@ -632,18 +632,18 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  background-image:url('./assets/maple-leaf-rotated.svg')!important;
  background-repeat:no-repeat!important;background-position:center!important;
  background-size:206px 140px!important;
- transform:translate(-50%,-50%) rotate(90deg)!important;
+ transform:translate(-50%,-50%) rotate(-90deg)!important;
  filter:drop-shadow(0 7px 11px rgba(0,0,0,.48))!important;
 }
 .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)!important}
 .floating-nav button{z-index:1!important}
-.floating-nav button:nth-child(1){left:78px!important;top:8px!important}
-.floating-nav button:nth-child(2){left:27px!important;top:53px!important}
-.floating-nav button:nth-child(3){left:27px!important;top:105px!important}
-.floating-nav button:nth-child(4){left:78px!important;top:150px!important}
+.floating-nav button:nth-child(1){left:128px!important;top:78px!important}
+.floating-nav button:nth-child(2){left:153px!important;top:27px!important}
+.floating-nav button:nth-child(3){left:101px!important;top:27px!important}
+.floating-nav button:nth-child(4){left:56px!important;top:78px!important}
 @media(max-width:680px){
  .floating-nav{
-  width:128px!important;height:188px!important;right:37px!important;
+  width:206px!important;height:140px!important;right:37px!important;
   transform:translate(17px,-50%) scale(.78)!important;
  }
  .floating-nav::before{
@@ -651,10 +651,10 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
   background-size:206px 140px!important;
  }
  .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)!important}
- .floating-nav button:nth-child(1){left:70px!important;top:4px!important}
- .floating-nav button:nth-child(2){left:22px!important;top:47px!important}
- .floating-nav button:nth-child(3){left:22px!important;top:94px!important}
- .floating-nav button:nth-child(4){left:70px!important;top:136px!important}
+ .floating-nav button:nth-child(1){left:132px!important;top:78px!important}
+ .floating-nav button:nth-child(2){left:157px!important;top:27px!important}
+ .floating-nav button:nth-child(3){left:105px!important;top:27px!important}
+ .floating-nav button:nth-child(4){left:60px!important;top:78px!important}
 }
 
 </style>
