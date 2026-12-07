@@ -109,6 +109,33 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 @media(max-width:850px){.guide-player-layout{grid-template-columns:1fr}.guide-step-list{max-height:300px}}
 @media(max-width:520px){.guide-viewer{padding:11px;border-radius:15px}.guide-player-stage{padding:4px}.guide-player-title{font-size:19px}.guide-step-list{max-height:260px}}
 
+
+/* Floating companion navigation + instant chat */
+.floating-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:7px;padding:7px;border:1px solid #34415e;border-radius:16px;background:rgba(13,20,34,.94);backdrop-filter:blur(14px);box-shadow:0 14px 40px #0007}
+.floating-nav button{width:43px;height:43px;border:1px solid transparent;border-radius:11px;background:#1a2740;color:#eaf0ff;font-size:18px;cursor:pointer;position:relative}
+.floating-nav button:hover,.floating-nav button:focus-visible{background:#302b5e;border-color:#8175ee;outline:none}
+.floating-nav button::after{content:attr(data-tip);position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#080e19;border:1px solid #394765;color:#eef3ff;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.15s}
+.floating-nav button:hover::after,.floating-nav button:focus-visible::after{opacity:1}
+.quick-dock{position:fixed;left:18px;bottom:18px;z-index:31;width:min(350px,calc(100vw - 36px));border:1px solid #394765;border-radius:16px;background:rgba(13,20,34,.96);backdrop-filter:blur(16px);box-shadow:0 16px 48px #0008;overflow:hidden}
+.quick-dock-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(110deg,#25234d,#173b43);cursor:pointer}
+.quick-dock-head strong{font-size:12px;letter-spacing:.02em}
+.quick-dock-head button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
+.quick-dock-body{display:flex;flex-wrap:wrap;gap:7px;padding:10px}
+.quick-chip{border:1px solid #394765;background:#1b2942;color:#edf3ff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.quick-chip span{display:block;font-size:10px;color:#9eacc5;font-weight:500;margin-top:2px}
+.quick-chip:hover{border-color:#8175ee;background:#302b5e}
+.quick-dock.collapsed .quick-dock-body{display:none}
+.quick-dock.collapsed .quick-dock-head{border-radius:15px}
+@media(max-width:680px){
+ .floating-nav{top:auto;bottom:92px;right:9px;transform:none;display:flex;gap:5px;padding:5px;border-radius:13px}
+ .floating-nav button{width:38px;height:38px;font-size:16px}
+ .floating-nav button::after{display:none}
+ .quick-dock{left:10px;bottom:10px;width:min(330px,calc(100vw - 20px))}
+ .quick-dock-body{gap:6px;padding:8px}
+ .quick-chip{padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){.floating-nav,.quick-dock{backdrop-filter:none}}
+
 </style>
 </head>
 <body>
@@ -177,6 +204,25 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
   </aside>
   <div class="footer">Made for Maple Planet players · Hoạt động offline · Không cần cài đặt thư viện</div>
 </div>
+
+<nav class="floating-nav" aria-label="Điều hướng nhanh">
+ <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat">💬</button>
+ <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides">📚</button>
+ <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide">🗺️</button>
+ <button type="button" data-jump="items" data-tip="Item Book" aria-label="Item Book">🎒</button>
+</nav>
+<aside class="quick-dock" id="quickDock">
+ <div class="quick-dock-head" id="quickDockHead"><strong>⚡ QUICK CHAT · COPY NHANH</strong><button type="button" id="quickDockToggle" aria-label="Thu gọn quick chat">−</button></div>
+ <div class="quick-dock-body">
+  <button class="quick-chip" type="button" data-quicktext="ㅋㅋㅋㅋ">ㅋㅋㅋㅋ< span></span><span>hahaha</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㅎㅎㅎㅎ">ㅎㅎㅎㅎ<span>hehehe</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㄱㅅㄱㅅ">ㄱㅅㄱㅅ< span></span><span>thanks</span></button>
+  <button class="quick-chip" type="button" data-quicktext="축하해요~">축하해요~<span>grats</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㅇㅋ">ㅇㅋ<span>OK</span></button>
+  <button class="quick-chip" type="button" data-quicktext="ㄴㄴ">ㄴㄴ<span>no</span></button>
+ </div>
+</aside>
+
 <div class="toast" id="toast">Đã copy!</div>
 <script>
 const groups = [
@@ -420,6 +466,34 @@ const mapData={wall3:{name:"낮은 성벽3",monster:"그레이 벌쳐",ticket:"�
 const mapSelect=document.getElementById('mapSelect');
 function renderMap(){const m=mapData[mapSelect.value],d=document.getElementById('mapDetails');d.innerHTML='';[['MAP',m.name],['MONSTER',m.monster],...(m.ticket?[['DROP / ITEM',m.ticket]]:[])].forEach(([a,b])=>{const e=document.createElement('div');e.className='map-info';const st=document.createElement('strong');st.textContent=a;const sp=document.createElement('span');sp.textContent=b;e.append(st,sp);d.append(e)});const list=document.createElement('div');list.className='qa-list';m.qa.forEach(q=>{const c=document.createElement('div');c.className='qa-card';const tx=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');b.textContent=q[0];p.textContent=q[1];tx.append(b,p);const bt=document.createElement('button');bt.className='copy';bt.textContent='Copy';bt.onclick=()=>copyText(q[0],bt);c.append(tx,bt);list.append(c)});d.append(list);if(m.farm){const guide=document.createElement('div');guide.className='farm-guide';const title=document.createElement('h4');title.textContent='🧭 '+m.farm.title;guide.append(title);const ol=document.createElement('ol');m.farm.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;ol.append(li)});guide.append(ol);const note=document.createElement('p');note.textContent='Lưu ý: '+m.farm.note;guide.append(note);const video=document.createElement('a');video.href=m.farm.video;video.target='_blank';video.rel='noopener';video.textContent='▶ Xem video hướng dẫn (YouTube)';guide.append(video);const source=document.createElement('p');source.textContent='Nguồn ghi chú: bài chia sẻ route Boogie trên Maple Planet';const sourceLink=document.createElement('a');sourceLink.href=m.farm.source;sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='Mở bài hướng dẫn gốc ↗';source.append(sourceLink);guide.append(source);d.append(guide)}}mapSelect.addEventListener('change',renderMap);renderMap();
 document.getElementById('toolTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;document.querySelectorAll('.tool-tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool-pane').forEach(x=>x.classList.toggle('active',x.id==='pane-'+b.dataset.tool))});
+
+/* Always-available quick navigation and Korean chat snippets */
+function activateTool(name){
+ const tab=document.querySelector('[data-tool="'+name+'"]');
+ if(tab)tab.click();
+ const target=name==='quick'?document.getElementById('tabs'):document.getElementById('companion');
+ if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelector('.floating-nav').addEventListener('click',e=>{
+ const b=e.target.closest('[data-jump]');if(!b)return;
+ const name=b.dataset.jump;
+ if(name==='quick'){
+  document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('search').focus({preventScroll:true});
+ }else activateTool(name);
+});
+document.getElementById('quickDockHead').addEventListener('click',e=>{
+ if(e.target.closest('button')||e.target===e.currentTarget){
+  const dock=document.getElementById('quickDock');
+  dock.classList.toggle('collapsed');
+  document.getElementById('quickDockToggle').textContent=dock.classList.contains('collapsed')?'+':'−';
+ }
+});
+document.getElementById('quickDock').addEventListener('click',e=>{
+ const b=e.target.closest('[data-quicktext]');if(!b)return;
+ copyText(b.dataset.quicktext,b);
+});
+
 const lookupData={"낮은 성벽3":"Map: Low Castle Wall 3 · Monster: 그레이 벌쳐 (Grey Vulture)","그레이 벌쳐":"Monster: Grey Vulture · Map: 낮은 성벽3","잿빛성벽 티켓":"Item: Ashen Wall Ticket · Ticket/입장권 · ghi chú map: 낮은 성벽3","물도깨비":"Monster: 물도깨비 · Map: 월하죽림1","월하죽림1":"Map: 월하죽림1 · Monster: 물도깨비","올하죽림1":"Có thể là lỗi gõ của 월하죽림1 · kiểm tra tên map trong game trước khi dùng"};
 function doLookup(){const v=document.getElementById('verifyInput').value.trim();document.getElementById('verifyResult').textContent=lookupData[v]||"Chưa có mục khớp trong dữ liệu cục bộ. Bạn có thể tra tên trên MapleZIP hoặc thêm vào dữ liệu cá nhân."}
 document.getElementById('verifySearch').addEventListener('click',doLookup);document.getElementById('verifyInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLookup()});document.querySelectorAll('[data-lookup]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('verifyInput').value=b.dataset.lookup;doLookup()}));
