@@ -616,8 +616,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 }
 
 
-/* Final alignment: keep the four navigation buttons inside the portrait leaf,
-   clear of the large orb on the right, with consistent button sizing. */
+/* Final navigation layout: centered leaf plaque, compact four-icon group,
+   and matching maple-leaf trigger anchored beside it. */
 .floating-nav{
  width:140px!important;height:206px!important;
  right:82px!important;top:50%!important;
@@ -637,6 +637,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  transform:translate(-50%,-50%) rotate(-90deg)!important;
  filter:drop-shadow(0 7px 11px rgba(0,0,0,.48))!important;
 }
+/* Disable the stale inner frame from the previous wide-plaque layout. */
+.floating-nav::after{content:none!important;display:none!important}
 .nav-orb-wrap.open .floating-nav{transform:translate(-6px,-50%) scale(1)!important}
 .floating-nav button{
  z-index:1!important;width:44px!important;height:44px!important;
@@ -647,16 +649,34 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 .floating-nav button:nth-child(2){left:9px!important;top:58px!important}
 .floating-nav button:nth-child(3){left:9px!important;top:106px!important}
 .floating-nav button:nth-child(4){left:47px!important;top:154px!important}
-/* The large right-hand orb uses the same visual scale language as the small buttons. */
+/* Leaf trigger: replace the old shop-ticket orb with the same leaf motif.
+   Teal/navy/violet surfaces harmonize with the SVG's artwork and gold details. */
 .nav-orb-trigger{
- width:52px!important;height:52px!important;right:14px!important;top:15px!important;
+ width:62px!important;height:62px!important;right:6px!important;top:10px!important;
  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ border:1px solid rgba(226,198,143,.82)!important;border-radius:18px!important;
+ overflow:hidden!important;
+ background:
+  radial-gradient(circle at 28% 20%,rgba(117,195,189,.28),transparent 48%),
+  linear-gradient(145deg,#244c58 0%,#202943 56%,#302344 100%)!important;
+ box-shadow:0 0 0 4px rgba(218,184,116,.10),0 9px 22px rgba(0,0,0,.46),
+  inset 0 1px 7px rgba(255,255,255,.18)!important;
+ transition:transform .24s ease,box-shadow .24s ease,filter .24s ease!important;
 }
-.nav-orb-trigger img{width:36px!important;height:36px!important}
+.nav-orb-trigger img{
+ display:block!important;width:54px!important;height:32px!important;
+ max-width:none!important;object-fit:contain!important;image-rendering:auto!important;
+ opacity:1!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))!important;
+ transform:none!important;transition:transform .24s ease,filter .24s ease!important;
+}
 .nav-orb-trigger:hover,.nav-orb-wrap.open .nav-orb-trigger{
- transform:scale(1.04)!important;
+ transform:scale(1.035)!important;
+ box-shadow:0 0 0 5px rgba(218,184,116,.16),0 11px 25px rgba(0,0,0,.5),
+  inset 0 1px 8px rgba(255,255,255,.22)!important;
 }
-.nav-orb-wrap.open .nav-orb-trigger img{transform:rotate(12deg) scale(1.02)!important}
+.nav-orb-trigger:hover img,.nav-orb-wrap.open .nav-orb-trigger img{
+ transform:scale(1.04)!important;filter:drop-shadow(0 0 6px rgba(145,218,199,.62))!important;
+}
 .floating-nav button:hover,.floating-nav button:focus-visible{
  transform:scale(1.06) translateY(-1px)!important;
 }
@@ -670,8 +690,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  .floating-nav button:nth-child(2){left:9px!important;top:58px!important}
  .floating-nav button:nth-child(3){left:9px!important;top:106px!important}
  .floating-nav button:nth-child(4){left:47px!important;top:154px!important}
- .nav-orb-trigger{width:48px!important;height:48px!important;right:4px!important;top:4px!important}
- .nav-orb-trigger img{width:33px!important;height:33px!important}
+ .nav-orb-trigger{width:54px!important;height:54px!important;right:4px!important;top:4px!important;border-radius:16px!important}
+ .nav-orb-trigger img{width:47px!important;height:28px!important}
 }
 
 </style>
@@ -744,7 +764,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 </div>
 
 <div class="nav-orb-wrap" id="navOrbWrap">
- <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator"><img src="https://maplestory.io/api/KMS/384/item/5450000/icon?resize=2" alt="MapleStory Miu Miu shop item"></button>
+ <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator"><img src="./assets/maple-nav-leaf.svg" alt="Maple leaf navigation icon"></button>
  <nav class="floating-nav" aria-label="Điều hướng nhanh">
   <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000005/icon?resize=2" alt=""></button>
   <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
