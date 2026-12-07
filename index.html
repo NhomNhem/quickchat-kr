@@ -618,24 +618,27 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 
 /* Vertical MapleStory navigation: four evenly spaced shortcuts beside the main leaf orb. */
 .nav-orb-wrap{
- width:190px!important;height:300px!important;
+ width:190px!important;height:350px!important;
  right:14px!important;top:50%!important;bottom:auto!important;
- transform:translateY(-50%)!important;z-index:50!important;overflow:visible!important;
+ transform:translateY(-50%)!important;z-index:50!important;
+ overflow:visible!important;clip-path:none!important;mask:none!important;
 }
 .nav-orb-wrap::before,.nav-orb-wrap::after{content:none!important;display:none!important}
 .floating-nav{
  position:absolute!important;width:210px!important;height:350px!important;
  left:0!important;right:auto!important;top:50%!important;
  transform:translate(0,-50%) scale(.82)!important;
- transform-origin:center center!important;overflow:visible!important;
+ transform-origin:center center!important;
+ display:block!important;overflow:visible!important;clip-path:none!important;mask:none!important;
  opacity:0;visibility:hidden;pointer-events:none;
  transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility .24s ease!important;
 }
 .floating-nav::before{
  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- pointer-events:none!important;
+ pointer-events:none!important;overflow:visible!important;clip-path:none!important;mask:none!important;
  width:210px!important;height:350px!important;left:-100px!important;top:0!important;
- background:url('./assets/maple-leaf-backing.png') center/100% 100% no-repeat!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:url('./assets/maple-leaf-backing.png') center center / 100% 100% no-repeat!important;
  transform:none!important;transform-origin:center center!important;
  filter:drop-shadow(0 7px 10px rgba(0,0,0,.46))!important;
 }
