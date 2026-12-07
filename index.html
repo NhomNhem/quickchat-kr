@@ -616,33 +616,26 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 }
 
 
-/* Navigation redesign: circular MapleStory leaf trigger + icons fitted inside the horizontal leaf backing. */
+/* Fan-shaped MapleStory navigation: four shortcuts curve around the main leaf orb. */
 .nav-orb-wrap{
- width:300px!important;height:150px!important;
+ width:300px!important;height:190px!important;
  right:16px!important;top:50%!important;bottom:auto!important;
- transform:translateY(-50%)!important;
- z-index:50!important;overflow:visible!important;
+ transform:translateY(-50%)!important;z-index:50!important;overflow:visible!important;
 }
 .nav-orb-wrap::before,.nav-orb-wrap::after{content:none!important;display:none!important}
-
 .floating-nav{
- position:absolute!important;
- width:206px!important;height:140px!important;
+ position:absolute!important;width:220px!important;height:190px!important;
  left:0!important;right:auto!important;top:50%!important;
  transform:translate(-8px,-50%) scale(.82)!important;
- transform-origin:left center!important;
- overflow:visible!important;
+ transform-origin:left center!important;overflow:visible!important;
  opacity:0;visibility:hidden;pointer-events:none;
  transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility .24s ease!important;
 }
 .floating-nav::before{
- content:""!important;display:block!important;
- position:absolute!important;z-index:0!important;pointer-events:none!important;
- inset:0!important;
- background-image:url('./assets/maple-leaf-rotated.svg')!important;
- background-repeat:no-repeat!important;background-position:center!important;
- background-size:contain!important;
- transform:none!important;
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ pointer-events:none!important;inset:4px 0!important;
+ background:url('./assets/maple-leaf-rotated.svg') center/100% 100% no-repeat!important;
+ transform:rotate(-9deg) scale(.98)!important;
  filter:drop-shadow(0 7px 10px rgba(0,0,0,.46))!important;
 }
 .floating-nav::after{content:none!important;display:none!important}
@@ -651,25 +644,23 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  transform:translate(0,-50%) scale(1)!important;
 }
 .floating-nav button{
- position:absolute!important;z-index:1!important;
- width:44px!important;height:44px!important;
- padding:6px!important;box-sizing:border-box!important;
- border:1px solid rgba(224,195,139,.92)!important;border-radius:50%!important;
+ position:absolute!important;z-index:1!important;width:44px!important;height:44px!important;
+ padding:6px!important;box-sizing:border-box!important;border:1px solid rgba(224,195,139,.92)!important;
+ border-radius:50%!important;
  background:radial-gradient(circle at 30% 24%,#52627a 0%,#26364d 62%,#19243a 100%)!important;
  box-shadow:0 4px 10px rgba(0,0,0,.42),inset 0 1px 4px rgba(255,255,255,.16)!important;
 }
 .floating-nav button img{width:30px!important;height:30px!important;object-fit:contain!important}
-.floating-nav button:nth-child(1){left:3px!important;top:48px!important}
-.floating-nav button:nth-child(2){left:52px!important;top:8px!important}
-.floating-nav button:nth-child(3){left:110px!important;top:8px!important}
-.floating-nav button:nth-child(4){left:159px!important;top:48px!important}
-
+/* Arc runs from upper-left to lower-left, opening toward the main leaf orb. */
+.floating-nav button:nth-child(1){left:157px!important;top:3px!important}
+.floating-nav button:nth-child(2){left:119px!important;top:46px!important}
+.floating-nav button:nth-child(3){left:119px!important;top:100px!important}
+.floating-nav button:nth-child(4){left:157px!important;top:143px!important}
 .nav-orb-trigger{
  position:absolute!important;width:64px!important;height:64px!important;
- right:7px!important;top:43px!important;
- display:grid!important;place-items:center!important;box-sizing:border-box!important;
- border:2px solid rgba(232,204,150,.96)!important;border-radius:50%!important;
- overflow:hidden!important;
+ right:7px!important;top:63px!important;display:grid!important;place-items:center!important;
+ box-sizing:border-box!important;border:2px solid rgba(232,204,150,.96)!important;
+ border-radius:50%!important;overflow:hidden!important;
  background:
   radial-gradient(circle at 30% 22%,rgba(161,211,194,.34),transparent 44%),
   radial-gradient(circle at 50% 40%,#355d65 0%,#263c52 54%,#20263f 100%)!important;
@@ -678,8 +669,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  transition:transform .24s ease,box-shadow .24s ease,filter .24s ease!important;
 }
 .nav-orb-trigger img{
- display:block!important;width:40px!important;height:40px!important;
- max-width:none!important;object-fit:contain!important;image-rendering:pixelated!important;
+ display:block!important;width:40px!important;height:40px!important;max-width:none!important;
+ object-fit:contain!important;image-rendering:pixelated!important;
  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))!important;
 }
 .nav-orb-trigger:hover,.nav-orb-wrap.open .nav-orb-trigger{
@@ -688,26 +679,24 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  inset 0 1px 9px rgba(255,255,255,.24)!important;
 }
 .floating-nav button:hover,.floating-nav button:focus-visible{
- transform:scale(1.07) translateY(-1px)!important;
- border-color:#f2d99f!important;filter:brightness(1.12)!important;
+ transform:scale(1.07) translateY(-1px)!important;border-color:#f2d99f!important;
+ filter:brightness(1.12)!important;
 }
-
 @media(max-width:680px){
  .nav-orb-wrap{
-  width:min(300px,calc(100vw - 12px))!important;height:150px!important;
-  right:6px!important;top:auto!important;bottom:14px!important;transform:none!important;
+  width:min(300px,calc(100vw - 12px))!important;height:190px!important;
+  right:6px!important;top:auto!important;bottom:10px!important;transform:none!important;
  }
  .floating-nav{
-  width:206px!important;height:140px!important;
-  left:0!important;right:auto!important;top:50%!important;
-  transform:translate(-8px,-50%) scale(.78)!important;
+  width:220px!important;height:190px!important;left:0!important;right:auto!important;
+  top:50%!important;transform:translate(-8px,-50%) scale(.78)!important;
  }
  .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(.94)!important}
- .floating-nav button:nth-child(1){left:3px!important;top:48px!important}
- .floating-nav button:nth-child(2){left:52px!important;top:8px!important}
- .floating-nav button:nth-child(3){left:110px!important;top:8px!important}
- .floating-nav button:nth-child(4){left:159px!important;top:48px!important}
- .nav-orb-trigger{width:58px!important;height:58px!important;right:5px!important;top:46px!important}
+ .floating-nav button:nth-child(1){left:157px!important;top:3px!important}
+ .floating-nav button:nth-child(2){left:119px!important;top:46px!important}
+ .floating-nav button:nth-child(3){left:119px!important;top:100px!important}
+ .floating-nav button:nth-child(4){left:157px!important;top:143px!important}
+ .nav-orb-trigger{width:58px!important;height:58px!important;right:5px!important;top:66px!important}
  .nav-orb-trigger img{width:36px!important;height:36px!important}
 }
 </style>
