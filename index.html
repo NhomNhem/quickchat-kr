@@ -160,6 +160,56 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  .nav-orb-trigger,.nav-orb-trigger img,.floating-nav,.floating-nav button,.floating-nav button img{transition:none!important;animation:none!important}
 }
 
+
+/* MapleStory navigation shell redesign */
+.floating-nav{
+  width:174px;height:208px;right:34px;
+  transform:translate(14px,-50%) scale(.74);
+  transform-origin:right center;
+  isolation:isolate;
+}
+.floating-nav::before{
+  content:"";position:absolute;z-index:-2;
+  inset:3px 0 3px 18px;
+  border:1px solid rgba(226,198,143,.48);
+  border-right-color:rgba(226,198,143,.16);
+  border-radius:120px 34px 34px 120px / 50% 22% 22% 50%;
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(117,94,158,.30),transparent 48%),
+    radial-gradient(ellipse at 18% 78%,rgba(44,117,126,.22),transparent 48%),
+    linear-gradient(112deg,rgba(9,17,31,.96),rgba(25,31,55,.94) 58%,rgba(15,25,43,.96));
+  box-shadow:
+    -12px 8px 30px rgba(0,0,0,.48),
+    inset 1px 0 rgba(255,255,255,.12),
+    inset -8px 0 18px rgba(0,0,0,.22);
+  backdrop-filter:blur(14px) saturate(1.18);
+}
+.floating-nav::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:12px 8px 12px 26px;
+  border:1px solid rgba(255,231,183,.10);
+  border-right:0;border-radius:110px 28px 28px 110px / 50% 20% 20% 50%;
+  background:linear-gradient(100deg,rgba(255,255,255,.035),transparent 62%);
+  box-shadow:inset 8px 0 18px rgba(255,255,255,.025);
+}
+.floating-nav button{z-index:1}
+.nav-orb-trigger{
+  background:
+    radial-gradient(circle at 32% 24%,rgba(255,246,216,.92) 0 3%,rgba(206,165,103,.96) 9%,rgba(83,62,120,.98) 43%,#111d34 80%);
+  border:1px solid rgba(235,207,157,.72);
+  box-shadow:0 0 0 5px rgba(218,184,116,.10),0 12px 30px rgba(0,0,0,.52),inset 0 1px 9px rgba(255,255,255,.24);
+}
+.nav-orb-trigger img{opacity:.68;filter:saturate(.82) brightness(.86) drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+.nav-orb-trigger:hover img,.nav-orb-wrap.open .nav-orb-trigger img{opacity:1;filter:saturate(1.18) brightness(1.2) drop-shadow(0 0 9px rgba(255,226,165,.85))}
+.floating-nav button{background:linear-gradient(145deg,rgba(49,61,88,.92),rgba(13,25,43,.98));border-color:rgba(222,194,145,.50)}
+.floating-nav button:hover,.floating-nav button:focus-visible{background:linear-gradient(145deg,#71809f,#263b58)}
+@media(max-width:680px){
+ .floating-nav{width:158px;height:184px;right:30px;bottom:30px;top:auto;transform:translate(10px,12px) scale(.72);transform-origin:bottom right}
+ .floating-nav::before{inset:4px 0 4px 16px;border-radius:105px 28px 28px 105px / 50% 22% 22% 50%}
+ .floating-nav::after{inset:12px 8px 12px 24px;border-radius:95px 24px 24px 95px / 50% 20% 20% 50%}
+ .nav-orb-wrap.open .floating-nav{transform:translate(0,0) scale(1)}
+}
+
 </style>
 </head>
 <body>
