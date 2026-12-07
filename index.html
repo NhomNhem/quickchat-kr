@@ -110,71 +110,28 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 @media(max-width:520px){.guide-viewer{padding:11px;border-radius:15px}.guide-player-stage{padding:4px}.guide-player-title{font-size:19px}.guide-step-list{max-height:260px}}
 
 
-/* Floating MapleStory-style orb navigation + instant chat */
-.nav-orb-wrap{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;width:58px;height:58px}
-.nav-orb-trigger{position:absolute;right:0;top:0;width:58px;height:58px;border:2px solid #8f83ff;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff5c9 0 5%,#d7a95c 7%,#6e4b9d 38%,#202b50 72%);box-shadow:0 0 0 5px #8b7cff20,0 10px 30px #0009,inset 0 2px 8px #fff7;color:#fff;font-size:30px;cursor:pointer;transition:transform .22s,box-shadow .22s}
-.nav-orb-trigger:hover,.nav-orb-wrap.open .nav-orb-trigger{transform:scale(1.08);box-shadow:0 0 0 7px #8b7cff2b,0 12px 34px #000b,inset 0 2px 8px #fff7}
-.nav-orb-trigger:focus-visible{outline:2px solid #c9c2ff;outline-offset:5px}
-.floating-nav{position:absolute;right:70px;top:50%;transform:translate(12px,-50%) scale(.86);transform-origin:right center;display:grid;gap:8px;padding:9px;border:1px solid #59658b;border-radius:28px;background:rgba(13,20,34,.96);backdrop-filter:blur(14px);box-shadow:0 14px 40px #0009;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
-.nav-orb-wrap:hover .floating-nav,.nav-orb-wrap:focus-within .floating-nav,.nav-orb-wrap.open .floating-nav{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%) scale(1)}
-.floating-nav button{width:44px;height:44px;border:1px solid #394765;border-radius:50%;background:linear-gradient(145deg,#273653,#141f34);color:#eaf0ff;font-size:19px;cursor:pointer;position:relative;box-shadow:inset 0 1px 0 #ffffff16}
-.floating-nav button:hover,.floating-nav button:focus-visible{background:linear-gradient(145deg,#514b91,#243f53);border-color:#a49aff;outline:none;transform:scale(1.08)}
-.floating-nav button::after{content:attr(data-tip);position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#080e19;border:1px solid #394765;color:#eef3ff;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.15s}
-.floating-nav button:hover::after,.floating-nav button:focus-visible::after{opacity:1}
-.quick-dock{position:fixed;left:18px;bottom:18px;z-index:31;width:min(350px,calc(100vw - 36px));border:1px solid #394765;border-radius:16px;background:rgba(13,20,34,.96);backdrop-filter:blur(16px);box-shadow:0 16px 48px #0008;overflow:hidden}
-.quick-dock-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(110deg,#25234d,#173b43);cursor:pointer}
-.quick-dock-head strong{font-size:12px;letter-spacing:.02em}
-.quick-dock-head button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
-.quick-dock-body{display:flex;flex-wrap:wrap;gap:7px;padding:10px}
-.quick-chip{border:1px solid #394765;background:#1b2942;color:#edf3ff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}
-.quick-chip span{display:block;font-size:10px;color:#9eacc5;font-weight:500;margin-top:2px}
-.quick-chip:hover{border-color:#8175ee;background:#302b5e}
-.quick-dock.collapsed .quick-dock-body{display:none}
-.quick-dock.collapsed .quick-dock-head{border-radius:15px}
-@media(max-width:680px){
- .nav-orb-wrap{top:auto;bottom:18px;right:12px;transform:none;width:52px;height:52px}
- .nav-orb-trigger{width:52px;height:52px;font-size:27px}
- .floating-nav{top:auto;bottom:62px;right:0;transform:translateY(10px) scale(.88);transform-origin:bottom right;display:grid;grid-template-columns:repeat(2,42px);gap:6px;padding:8px;border-radius:22px}
- .nav-orb-wrap:hover .floating-nav,.nav-orb-wrap:focus-within .floating-nav,.nav-orb-wrap.open .floating-nav{transform:translateY(0) scale(1)}
- .floating-nav button{width:42px;height:42px;font-size:17px}
- .floating-nav button::after{display:none}
- .quick-dock{left:10px;bottom:10px;width:min(330px,calc(100vw - 20px))}
- .quick-dock-body{gap:6px;padding:8px}
- .quick-chip{padding:7px 9px}
-}
-@media(prefers-reduced-motion:reduce){.floating-nav,.quick-dock{backdrop-filter:none}}
-
-
-/* MapleStory item arc navigator: click-to-toggle, never hover-opens */
-.nav-orb-wrap{right:22px;top:50%;transform:translateY(-50%);width:62px;height:62px}
-.nav-orb-trigger{z-index:3;width:62px;height:62px;font-size:32px;border:2px solid #f0d18a;background:radial-gradient(circle at 32% 24%,#fffbd9 0 7%,#f0c56d 10%,#9b653c 25%,#65469a 54%,#202b50 78%);box-shadow:0 0 0 5px #d9b36b24,0 10px 30px #000a,inset 0 2px 9px #fff9;transition:transform .38s cubic-bezier(.2,.9,.2,1),box-shadow .38s,border-color .38s}
-.nav-orb-wrap.open .nav-orb-trigger{transform:rotate(-18deg) scale(1.08);border-color:#fff0b2;box-shadow:0 0 0 8px #e8c77a30,0 0 28px #c69bff88,0 12px 34px #000b,inset 0 2px 9px #fff9}
-.floating-nav{display:block;right:30px;top:50%;width:190px;height:190px;padding:0;border:1px solid #a68bca66;border-right:0;border-radius:100% 0 0 100% / 50% 0 0 50%;background:radial-gradient(ellipse at 100% 50%,#293958f2 0%,#171f36f2 68%,#171f3600 100%);box-shadow:-12px 0 34px #0006;backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(20px,-50%) scale(.72);transform-origin:right center;transition:opacity .28s ease,transform .48s cubic-bezier(.16,1,.3,1),visibility .28s}
+/* Curved MapleStory item-orb navigation */
+.nav-orb-wrap{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;width:64px;height:64px}
+.nav-orb-trigger{position:absolute;right:0;top:0;width:64px;height:64px;border:2px solid #f2d28a;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff8d7 0 5%,#e8bd6b 8%,#7652a8 42%,#202b50 76%);box-shadow:0 0 0 5px #d7aa5b22,0 10px 30px #000b,inset 0 2px 9px #fff8;cursor:pointer;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s;overflow:hidden}
+.nav-orb-trigger img{width:43px;height:43px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #171026aa);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav-orb-trigger:hover,.nav-orb-wrap.open .nav-orb-trigger{transform:scale(1.08);box-shadow:0 0 0 8px #d7aa5b30,0 12px 36px #000c,inset 0 2px 9px #fff8}
+.nav-orb-wrap.open .nav-orb-trigger img{transform:rotate(24deg) scale(1.08)}
+.nav-orb-trigger:focus-visible{outline:2px solid #ffe5a8;outline-offset:5px}
+.floating-nav{position:absolute;right:36px;top:50%;width:174px;height:194px;transform:translate(18px,-50%) scale(.72);transform-origin:right center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.16,1,.3,1),visibility .28s}
+.floating-nav::before{content:"";position:absolute;inset:5px 3px 5px 35px;border:1px solid #b99b67a8;border-right:0;border-radius:110px 0 0 110px;background:linear-gradient(90deg,rgba(31,28,58,.96),rgba(16,24,41,.88));box-shadow:-8px 8px 26px #0008}
 .nav-orb-wrap.open .floating-nav{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%) scale(1)}
-.nav-orb-wrap:hover .floating-nav,.nav-orb-wrap:focus-within .floating-nav{opacity:0;visibility:hidden;pointer-events:none}
-.nav-orb-wrap.open:hover .floating-nav,.nav-orb-wrap.open:focus-within .floating-nav{opacity:1;visibility:visible;pointer-events:auto}
-.floating-nav button{position:absolute;width:48px;height:48px;display:grid;place-items:center;padding:6px;border:1px solid #d8bd806e;border-radius:50%;background:radial-gradient(circle at 35% 25%,#4c6384,#1a2942 72%);box-shadow:0 5px 15px #0008,inset 0 1px 3px #fff4;opacity:0;transform:scale(.55) rotate(-18deg);transition:transform .38s cubic-bezier(.2,.9,.2,1),opacity .24s,background .2s,border-color .2s}
-.floating-nav button:nth-child(1){left:54px;top:5px;transition-delay:.02s}
-.floating-nav button:nth-child(2){left:12px;top:53px;transition-delay:.06s}
-.floating-nav button:nth-child(3){left:12px;top:111px;transition-delay:.10s}
-.floating-nav button:nth-child(4){left:57px;top:151px;transition-delay:.14s}
-.nav-orb-wrap.open .floating-nav button{opacity:1;transform:scale(1) rotate(0)}
-.floating-nav button img{display:block;width:32px;height:32px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
-.floating-nav button:hover,.floating-nav button:focus-visible{background:radial-gradient(circle at 35% 25%,#7868b6,#304e68 78%);border-color:#ffe4a0;outline:none;transform:scale(1.13) rotate(5deg)}
-.floating-nav button::after{right:53px;top:50%;transform:translateY(-50%) translateX(5px);opacity:0;transition:opacity .18s,transform .18s}
-.floating-nav button:hover::after,.floating-nav button:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}
-@media(max-width:520px){
- .nav-orb-wrap{right:12px;top:auto;bottom:18px;transform:none;width:56px;height:56px}
- .nav-orb-trigger{width:56px;height:56px;font-size:29px}
- .floating-nav{right:22px;width:174px;height:174px}
- .floating-nav button{width:44px;height:44px}
- .floating-nav button img{width:29px;height:29px}
- .floating-nav button:nth-child(1){left:50px;top:3px}
- .floating-nav button:nth-child(2){left:10px;top:48px}
- .floating-nav button:nth-child(3){left:10px;top:102px}
- .floating-nav button:nth-child(4){left:53px;top:138px}
-}
-@media(prefers-reduced-motion:reduce){.nav-orb-trigger,.floating-nav,.floating-nav button{transition:none!important}}
+.floating-nav button{position:absolute;width:48px;height:48px;padding:7px;border:1px solid #b89a67;border-radius:50%;background:radial-gradient(circle at 30% 25%,#4a5271,#1a263c 72%);box-shadow:0 5px 14px #0009,inset 0 1px 0 #ffffff30;cursor:pointer;display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,filter .22s;animation:navItemIn .38s both}
+.floating-nav button:nth-child(1){left:72px;top:0;animation-delay:.02s}.floating-nav button:nth-child(2){left:28px;top:48px;animation-delay:.06s}.floating-nav button:nth-child(3){left:16px;top:100px;animation-delay:.1s}.floating-nav button:nth-child(4){left:54px;top:146px;animation-delay:.14s}
+.floating-nav button img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
+.floating-nav button:hover,.floating-nav button:focus-visible{border-color:#ffe1a0;filter:brightness(1.25);transform:scale(1.14) translateY(-2px);outline:none}
+.floating-nav button::after{content:attr(data-tip);position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#080e19;border:1px solid #b89a67;color:#fff2d4;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .15s}
+.floating-nav button:hover::after,.floating-nav button:focus-visible::after{opacity:1}
+@keyframes navItemIn{from{opacity:0;transform:translate(18px,8px) scale(.65)}to{opacity:1;transform:translate(0,0) scale(1)}}
+.quick-dock{position:fixed;left:18px;bottom:18px;z-index:31;width:min(350px,calc(100vw - 36px));border:1px solid #394765;border-radius:16px;background:rgba(13,20,34,.96);backdrop-filter:blur(16px);box-shadow:0 16px 48px #0008;overflow:hidden}
+.quick-dock-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(110deg,#25234d,#173b43);cursor:pointer}.quick-dock-head strong{font-size:12px;letter-spacing:.02em}.quick-dock-head button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:0 4px}
+.quick-dock-body{display:flex;flex-wrap:wrap;gap:7px;padding:10px}.quick-chip{border:1px solid #394765;background:#1b2942;color:#edf3ff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}.quick-chip span{display:block;font-size:10px;color:#9eacc5;font-weight:500;margin-top:2px}.quick-chip:hover{border-color:#8175ee;background:#302b5e}.quick-dock.collapsed .quick-dock-body{display:none}.quick-dock.collapsed .quick-dock-head{border-radius:15px}
+@media(max-width:680px){.nav-orb-wrap{top:auto;bottom:18px;right:12px;transform:none;width:56px;height:56px}.nav-orb-trigger{width:56px;height:56px}.nav-orb-trigger img{width:38px;height:38px}.floating-nav{top:auto;bottom:30px;right:30px;width:156px;height:166px;transform:translate(12px,12px) scale(.72);transform-origin:bottom right}.floating-nav::before{inset:5px 2px 5px 28px;border-radius:90px 0 0 90px}.nav-orb-wrap.open .floating-nav{transform:translate(0,0) scale(1)}.floating-nav button{width:43px;height:43px;padding:6px}.floating-nav button img{width:29px;height:29px}.floating-nav button:nth-child(1){left:65px;top:0}.floating-nav button:nth-child(2){left:24px;top:39px}.floating-nav button:nth-child(3){left:13px;top:83px}.floating-nav button:nth-child(4){left:48px;top:123px}.floating-nav button::after{display:none}.quick-dock{left:10px;bottom:10px;width:min(330px,calc(100vw - 20px))}.quick-dock-body{gap:6px;padding:8px}.quick-chip{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.floating-nav,.floating-nav button,.nav-orb-trigger,.nav-orb-trigger img{transition:none;animation:none}.quick-dock{backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -245,12 +202,12 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 </div>
 
 <div class="nav-orb-wrap" id="navOrbWrap">
- <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator">🍁</button>
+ <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator"><img src="https://maplestory.io/api/KMS/384/item/5450000/icon?resize=2" alt="MapleStory Miu Miu shop item"></button>
  <nav class="floating-nav" aria-label="Điều hướng nhanh">
-  <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000000/icon?resize=2" alt=""></button>
-  <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/4031013/icon?resize=2" alt=""></button>
-  <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
-  <button type="button" data-jump="items" data-tip="Item Book" aria-label="Item Book"><img src="https://maplestory.io/api/KMS/384/item/5450000/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000005/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide"><img src="https://maplestory.io/api/KMS/384/item/5041000/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="items" data-tip="Item Book" aria-label="Item Book"><img src="https://maplestory.io/api/KMS/384/item/2000004/icon?resize=2" alt=""></button>
  </nav>
 </div>
 <aside class="quick-dock" id="quickDock">
@@ -531,8 +488,7 @@ navOrbTrigger.addEventListener('click',()=>{
 });
 document.addEventListener('click',e=>{
  if(!navOrbWrap.contains(e.target)){
-  navOrbWrap.classList.remove('open');
-  navOrbTrigger.setAttribute('aria-expanded','false');
+  setNavOpen(false);
  }
 });
 document.querySelector('.floating-nav').addEventListener('click',e=>{
@@ -546,7 +502,7 @@ document.querySelector('.floating-nav').addEventListener('click',e=>{
  navOrbTrigger.setAttribute('aria-expanded','false');
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){navOrbWrap.classList.remove('open');navOrbTrigger.setAttribute('aria-expanded','false')}
+ if(e.key==='Escape'){setNavOpen(false)}
 });
 document.getElementById('quickDockHead').addEventListener('click',e=>{
  const dock=document.getElementById('quickDock');
