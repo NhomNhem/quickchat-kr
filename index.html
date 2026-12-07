@@ -144,6 +144,37 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 }
 @media(prefers-reduced-motion:reduce){.floating-nav,.quick-dock{backdrop-filter:none}}
 
+
+/* MapleStory item arc navigator: click-to-toggle, never hover-opens */
+.nav-orb-wrap{right:22px;top:50%;transform:translateY(-50%);width:62px;height:62px}
+.nav-orb-trigger{z-index:3;width:62px;height:62px;font-size:32px;border:2px solid #f0d18a;background:radial-gradient(circle at 32% 24%,#fffbd9 0 7%,#f0c56d 10%,#9b653c 25%,#65469a 54%,#202b50 78%);box-shadow:0 0 0 5px #d9b36b24,0 10px 30px #000a,inset 0 2px 9px #fff9;transition:transform .38s cubic-bezier(.2,.9,.2,1),box-shadow .38s,border-color .38s}
+.nav-orb-wrap.open .nav-orb-trigger{transform:rotate(-18deg) scale(1.08);border-color:#fff0b2;box-shadow:0 0 0 8px #e8c77a30,0 0 28px #c69bff88,0 12px 34px #000b,inset 0 2px 9px #fff9}
+.floating-nav{display:block;right:30px;top:50%;width:190px;height:190px;padding:0;border:1px solid #a68bca66;border-right:0;border-radius:100% 0 0 100% / 50% 0 0 50%;background:radial-gradient(ellipse at 100% 50%,#293958f2 0%,#171f36f2 68%,#171f3600 100%);box-shadow:-12px 0 34px #0006;backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transform:translate(20px,-50%) scale(.72);transform-origin:right center;transition:opacity .28s ease,transform .48s cubic-bezier(.16,1,.3,1),visibility .28s}
+.nav-orb-wrap.open .floating-nav{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%) scale(1)}
+.nav-orb-wrap:hover .floating-nav,.nav-orb-wrap:focus-within .floating-nav{opacity:0;visibility:hidden;pointer-events:none}
+.nav-orb-wrap.open:hover .floating-nav,.nav-orb-wrap.open:focus-within .floating-nav{opacity:1;visibility:visible;pointer-events:auto}
+.floating-nav button{position:absolute;width:48px;height:48px;display:grid;place-items:center;padding:6px;border:1px solid #d8bd806e;border-radius:50%;background:radial-gradient(circle at 35% 25%,#4c6384,#1a2942 72%);box-shadow:0 5px 15px #0008,inset 0 1px 3px #fff4;opacity:0;transform:scale(.55) rotate(-18deg);transition:transform .38s cubic-bezier(.2,.9,.2,1),opacity .24s,background .2s,border-color .2s}
+.floating-nav button:nth-child(1){left:54px;top:5px;transition-delay:.02s}
+.floating-nav button:nth-child(2){left:12px;top:53px;transition-delay:.06s}
+.floating-nav button:nth-child(3){left:12px;top:111px;transition-delay:.10s}
+.floating-nav button:nth-child(4){left:57px;top:151px;transition-delay:.14s}
+.nav-orb-wrap.open .floating-nav button{opacity:1;transform:scale(1) rotate(0)}
+.floating-nav button img{display:block;width:32px;height:32px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0009)}
+.floating-nav button:hover,.floating-nav button:focus-visible{background:radial-gradient(circle at 35% 25%,#7868b6,#304e68 78%);border-color:#ffe4a0;outline:none;transform:scale(1.13) rotate(5deg)}
+.floating-nav button::after{right:53px;top:50%;transform:translateY(-50%) translateX(5px);opacity:0;transition:opacity .18s,transform .18s}
+.floating-nav button:hover::after,.floating-nav button:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}
+@media(max-width:520px){
+ .nav-orb-wrap{right:12px;top:auto;bottom:18px;transform:none;width:56px;height:56px}
+ .nav-orb-trigger{width:56px;height:56px;font-size:29px}
+ .floating-nav{right:22px;width:174px;height:174px}
+ .floating-nav button{width:44px;height:44px}
+ .floating-nav button img{width:29px;height:29px}
+ .floating-nav button:nth-child(1){left:50px;top:3px}
+ .floating-nav button:nth-child(2){left:10px;top:48px}
+ .floating-nav button:nth-child(3){left:10px;top:102px}
+ .floating-nav button:nth-child(4){left:53px;top:138px}
+}
+@media(prefers-reduced-motion:reduce){.nav-orb-trigger,.floating-nav,.floating-nav button{transition:none!important}}
 </style>
 </head>
 <body>
@@ -216,10 +247,10 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 <div class="nav-orb-wrap" id="navOrbWrap">
  <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" title="Maple Navigator">🍁</button>
  <nav class="floating-nav" aria-label="Điều hướng nhanh">
-  <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat">💬</button>
-  <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides">📚</button>
-  <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide">🗺️</button>
-  <button type="button" data-jump="items" data-tip="Item Book" aria-label="Item Book">🎒</button>
+  <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000000/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/4031013/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
+  <button type="button" data-jump="items" data-tip="Item Book" aria-label="Item Book"><img src="https://maplestory.io/api/KMS/384/item/5450000/icon?resize=2" alt=""></button>
  </nav>
 </div>
 <aside class="quick-dock" id="quickDock">
@@ -497,6 +528,12 @@ const navOrbTrigger=document.getElementById('navOrbTrigger');
 navOrbTrigger.addEventListener('click',()=>{
  const opened=navOrbWrap.classList.toggle('open');
  navOrbTrigger.setAttribute('aria-expanded',String(opened));
+});
+document.addEventListener('click',e=>{
+ if(!navOrbWrap.contains(e.target)){
+  navOrbWrap.classList.remove('open');
+  navOrbTrigger.setAttribute('aria-expanded','false');
+ }
 });
 document.querySelector('.floating-nav').addEventListener('click',e=>{
  const b=e.target.closest('[data-jump]');if(!b)return;
