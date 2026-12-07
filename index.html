@@ -632,6 +632,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  background-image:url('./assets/maple-leaf-rotated.svg')!important;
  background-repeat:no-repeat!important;background-position:center!important;
  background-size:206px 140px!important;
+ /* Keep the leaf rotation pivot exactly at the artwork center (103,70). */
+ transform-origin:103px 70px!important;
  transform:translate(-50%,-50%) rotate(-90deg)!important;
  filter:drop-shadow(0 7px 11px rgba(0,0,0,.48))!important;
 }
