@@ -440,6 +440,37 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 }
 @media(prefers-reduced-motion:reduce){.quick-dock{transition:none!important}}
 
+
+/* The maple leaf is the item-menu backing only: hidden with the menu until orb click */
+.nav-orb-wrap::before,.nav-orb-wrap::after{content:none!important;display:none!important}
+.floating-nav{
+ width:260px;height:126px;right:42px;top:50%;
+ transform:translate(22px,-50%) scale(.78);
+}
+.floating-nav::before{
+ content:"";position:absolute;inset:-8px -12px;
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ background-image:url('assets/maple-nav-leaf.svg');
+ background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+ filter:drop-shadow(0 7px 12px rgba(0,0,0,.46));
+}
+.nav-orb-wrap.open .floating-nav{
+ transform:translate(0,-50%) scale(1);
+}
+.floating-nav button:nth-child(1){left:12px;top:43px}
+.floating-nav button:nth-child(2){left:66px;top:8px}
+.floating-nav button:nth-child(3){left:128px;top:7px}
+.floating-nav button:nth-child(4){left:190px;top:42px}
+@media(max-width:680px){
+ .floating-nav{width:226px;height:112px;right:38px;top:50%;transform:translate(16px,-50%) scale(.78)}
+ .floating-nav::before{inset:-7px -9px}
+ .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)}
+ .floating-nav button:nth-child(1){left:8px;top:38px}
+ .floating-nav button:nth-child(2){left:52px;top:7px}
+ .floating-nav button:nth-child(3){left:112px;top:7px}
+ .floating-nav button:nth-child(4){left:164px;top:38px}
+}
+
 </style>
 </head>
 <body>
