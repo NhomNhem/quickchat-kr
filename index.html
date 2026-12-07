@@ -44,12 +44,32 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 .copy{flex:none;border:1px solid #3a4968;background:#202c46;color:#e9edff;border-radius:10px;padding:9px 11px;cursor:pointer;font-weight:700;font-size:12px}
 .copy:hover{background:#343d69;border-color:#8175ee}
 .copy.done{background:#174a40;border-color:#2b9c7e;color:#a9ffdf}
+.map-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+.map-actions .copy{min-width:74px;padding:8px 9px}
+@media(max-width:680px){.map-actions{flex-direction:row;flex-wrap:wrap}.map-actions .copy{min-width:0}}
 .empty{display:none;text-align:center;color:var(--muted);padding:35px;border:1px dashed var(--line);border-radius:16px}
 .tip{margin-top:28px;padding:17px 19px;border:1px solid #3b4568;background:#171d35;border-radius:16px;color:#c5cfe2}
 .tip strong{color:#fff}
 .footer{text-align:center;color:#74839f;font-size:12px;margin-top:30px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8fff7;color:#10372e;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:var(--shadow);transition:.2s;pointer-events:none;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Motion polish */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softGlow{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.28)}50%{box-shadow:0 18px 55px rgba(139,124,255,.18)}}
+@keyframes toastPop{0%{opacity:0;transform:translate(-50%,18px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.hero{animation:riseIn .65s cubic-bezier(.2,.75,.25,1) both,softGlow 7s ease-in-out infinite}
+.tabs{animation:riseIn .55s .12s both}
+.section{animation:riseIn .42s both}
+.phrase{animation:riseIn .38s both;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.phrase:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(85,214,190,.09)}
+.btn,.tab,.copy{transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tab:hover,.copy:hover,.btn:hover{transform:translateY(-2px)}
+.tab.active{box-shadow:0 0 0 3px #8b7cff20,0 5px 18px #8b7cff20}
+.copy:active,.btn:active,.tab:active{transform:scale(.97)}
+.toast.show{animation:toastPop .22s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 @media(max-width:680px){.wrap{padding:18px 13px 45px}.hero{padding:23px 20px}.hero-mark{font-size:54px;right:15px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.phrase{padding:13px}.korean{font-size:18px}}
 </style>
 </head>
@@ -77,6 +97,8 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
     <button class="tab" data-filter="macro">Macro</button>
     <button class="tab" data-filter="privacy">Giữ riêng tư</button>
     <button class="tab" data-filter="friendly">Thân thiện</button>
+    <button class="tab" data-filter="tickets">Ticket</button>
+    <button class="tab" data-filter="maps">Map / Monster</button>
   </nav>
 
   <main id="content"></main>
@@ -241,9 +263,19 @@ function render(){
       const vi=document.createElement('div');vi.className='meaning';vi.textContent=it[1];
       const note=document.createElement('div');note.className='note';note.textContent=it[2]||'';
       main.append(ko,vi,note);
-      const btn=document.createElement('button');btn.className='copy';btn.textContent='Copy';
-      btn.addEventListener('click',()=>copyText(it[0],btn));
-      card.append(main,btn);grid.append(card);
+      if(g.id==="maps"){
+        const actions=document.createElement('div');actions.className='map-actions';
+        [[it[0],"Map"],[it[1],"Monster"],[it[0]+" / "+it[1],"Copy both"]].forEach(([value,label])=>{
+          const btn=document.createElement('button');btn.className='copy';btn.textContent=label;
+          btn.addEventListener('click',()=>copyText(value,btn));actions.append(btn);
+        });
+        card.append(main,actions);
+      }else{
+        const btn=document.createElement('button');btn.className='copy';btn.textContent='Copy';
+        btn.addEventListener('click',()=>copyText(it[0],btn));
+        card.append(main,btn);
+      }
+      grid.append(card);
     });
     sec.append(head,grid);content.append(sec);
   });
