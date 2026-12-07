@@ -81,6 +81,34 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 @media(max-width:680px){.wrap{padding:18px 13px 45px}.hero{padding:23px 20px}.hero-mark{font-size:54px;right:15px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.phrase{padding:13px}.korean{font-size:18px}}
+
+/* YouTube-style farm lesson viewer */
+.guide-viewer{margin:18px 0 22px;padding:18px;border:1px solid #303d58;border-radius:20px;background:#0d1422;box-shadow:0 20px 55px rgba(0,0,0,.3)}
+.guide-player-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.guide-player-main{min-width:0}
+.guide-player-stage{background:#05080e;border:1px solid #26334c;border-radius:15px;padding:7px;overflow:hidden}
+.guide-viewer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:0;background:#05080e}
+.guide-player-placeholder{aspect-ratio:16/9;display:grid;place-items:center;color:#aab8d0;text-align:center;padding:20px}
+.guide-player-title{font-size:clamp(19px,2.5vw,25px);line-height:1.25;margin:14px 0 7px}
+.guide-player-meta{display:flex;gap:8px;flex-wrap:wrap;color:#a9b8d0;font-size:12px}
+.guide-player-meta span{padding:5px 9px;border:1px solid #2d3b56;background:#172238;border-radius:99px}
+.guide-player-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.guide-player-side{border:1px solid #2d3b56;background:#131d30;border-radius:15px;overflow:hidden}
+.guide-side-head{padding:14px 15px;border-bottom:1px solid #2d3b56}
+.guide-side-head strong{display:block;font-size:14px}
+.guide-side-head small{color:#9eacc5}
+.guide-step-list{padding:7px;display:grid;gap:6px;max-height:440px;overflow:auto}
+.guide-step{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid transparent;border-radius:11px;background:#19253a;color:#dce6f8}
+.guide-step-num{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:8px;background:#30305c;color:#d7d1ff;font-size:12px;font-weight:800}
+.guide-step-text{font-size:12px;line-height:1.5}
+.guide-info-panel{margin-top:14px;padding:14px 15px;border:1px solid #2d3b56;border-radius:14px;background:#141f32;color:#c8d4e8}
+.guide-info-panel p{margin:0 0 8px}
+.guide-info-panel p:last-child{margin-bottom:0}
+.guide-info-panel a{color:#a9c7ff}
+.guide-viewer .guide-close{margin-top:14px}
+@media(max-width:850px){.guide-player-layout{grid-template-columns:1fr}.guide-step-list{max-height:300px}}
+@media(max-width:520px){.guide-viewer{padding:11px;border-radius:15px}.guide-player-stage{padding:4px}.guide-player-title{font-size:19px}.guide-step-list{max-height:260px}}
+
 </style>
 </head>
 <body>
@@ -404,7 +432,58 @@ function allGuides(){const own=readGuides();return [...starterGuides,...own.filt
 function youtubeEmbed(url){try{const u=new URL(url);let id='';if(u.hostname==='youtu.be')id=u.pathname.slice(1);else if(u.hostname.endsWith('youtube.com'))id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();return /^[A-Za-z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}catch(e){return null}}
 function guideShareUrl(g){return location.origin+location.pathname+'#guide='+encodeURIComponent(JSON.stringify(g))}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
-function renderGuideViewer(g,target){target.innerHTML='';const box=el('article','guide-viewer');box.append(el('h3','',g.title));box.append(el('p','guide-muted',[g.map,g.monster,g.level].filter(Boolean).join(' · ')));if(g.steps?.length){const ol=el('ol');g.steps.forEach(s=>ol.append(el('li','',s)));box.append(ol)}if(g.notes)box.append(el('p','',g.notes));const embed=g.video&&youtubeEmbed(g.video);if(embed){const frame=document.createElement('iframe');frame.src=embed;frame.title='Video hướng dẫn farm';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;box.append(frame)}else if(g.video){const a=el('a','','Mở video hướng dẫn ↗');a.href=g.video;a.target='_blank';a.rel='noopener';box.append(a)}if(g.source){const a=el('a','','Mở nguồn tham khảo ↗');a.href=g.source;a.target='_blank';a.rel='noopener';box.append(a)}const close=el('button','btn','Đóng bài đang xem');close.type='button';close.onclick=()=>{target.innerHTML='';if(location.hash.startsWith('#guide='))history.replaceState(null,'',location.pathname+location.search)};box.append(close);target.append(box)}
+function renderGuideViewer(g,target){
+ target.innerHTML='';
+ const box=el('article','guide-viewer');
+ const layout=el('div','guide-player-layout');
+ const main=el('div','guide-player-main');
+ const stage=el('div','guide-player-stage');
+ const embed=g.video&&youtubeEmbed(g.video);
+ if(embed){
+  const frame=document.createElement('iframe');
+  frame.src=embed;
+  frame.title='Video hướng dẫn: '+g.title;
+  frame.loading='lazy';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen=true;
+  stage.append(frame);
+ }else{
+  const placeholder=el('div','guide-player-placeholder',g.video?'Không thể nhúng video này. Hãy mở video bằng nút bên dưới.':'Bài hướng dẫn này chưa có video.');
+  stage.append(placeholder);
+ }
+ main.append(stage);
+ main.append(el('h3','guide-player-title',g.title));
+ const meta=el('div','guide-player-meta');
+ [[g.map,'🗺️ '],[g.monster,'👾 '],[g.level,'⭐ ']].filter(x=>x[0]).forEach(x=>meta.append(el('span','',x[1]+x[0])));
+ if(g.video)meta.append(el('span','','▶ Video hướng dẫn'));
+ main.append(meta);
+ const actions=el('div','guide-player-actions');
+ if(g.video){const open=el('a','btn primary','Mở trên YouTube ↗');open.href=g.video;open.target='_blank';open.rel='noopener';open.style.textDecoration='none';actions.append(open)}
+ if(g.source){const source=el('a','btn','Nguồn tham khảo ↗');source.href=g.source;source.target='_blank';source.rel='noopener';source.style.textDecoration='none';actions.append(source)}
+ main.append(actions);
+ const side=el('aside','guide-player-side');
+ const sideHead=el('div','guide-side-head');
+ sideHead.append(el('strong','','Nội dung hướng dẫn'));
+ sideHead.append(el('small','',g.steps.length+' bước · Làm theo thứ tự'));
+ side.append(sideHead);
+ const stepList=el('div','guide-step-list');
+ g.steps.forEach((step,i)=>{const item=el('div','guide-step');item.append(el('span','guide-step-num',String(i+1)));item.append(el('div','guide-step-text',step));stepList.append(item)});
+ side.append(stepList);
+ layout.append(main,side);
+ box.append(layout);
+ if(g.notes||g.source){
+  const info=el('div','guide-info-panel');
+  if(g.notes)info.append(el('p','',g.notes));
+  if(g.source){const p=el('p','','Nguồn: ');const a=el('a','','Mở bài hướng dẫn gốc ↗');a.href=g.source;a.target='_blank';a.rel='noopener';p.append(a);info.append(p)}
+  box.append(info);
+ }
+ const close=el('button','btn guide-close','Đóng bài đang xem');
+ close.type='button';
+ close.onclick=()=>{target.innerHTML='';if(location.hash.startsWith('#guide='))history.replaceState(null,'',location.pathname+location.search)};
+ box.append(close);
+ target.append(box);
+}
 function renderGuideList(){const list=document.getElementById('guideList');if(!list)return;list.innerHTML='';allGuides().forEach(g=>{const card=el('article','guide-card');card.append(el('h4','',g.title));card.append(el('p','',[g.map,g.monster,g.level].filter(Boolean).join(' · ')||'Maple Planet farm guide'));card.append(el('p','',g.steps.length+' bước hướng dẫn'+(g.video?' · Có video':' · Chưa có video')));const actions=el('div','guide-actions');const view=el('button','copy','Xem hướng dẫn');view.type='button';view.onclick=()=>renderGuideViewer(g,document.getElementById('sharedGuideViewer'));const share=el('button','copy','Tạo link chia sẻ');share.type='button';share.onclick=()=>copyText(guideShareUrl(g),share);actions.append(view,share);if(!starterGuides.some(x=>x.id===g.id)){const del=el('button','copy','Xóa');del.type='button';del.onclick=()=>{if(confirm('Xóa hướng dẫn này khỏi trình duyệt?')){saveGuides(readGuides().filter(x=>x.id!==g.id));renderGuideList()}};actions.append(del)}card.append(actions);list.append(card)})}
 document.getElementById('guideForm').addEventListener('submit',e=>{e.preventDefault();const g={id:'guide-'+Date.now().toString(36),title:document.getElementById('guideTitle').value.trim(),map:document.getElementById('guideMap').value.trim(),monster:document.getElementById('guideMonster').value.trim(),level:document.getElementById('guideLevel').value.trim(),video:document.getElementById('guideVideo').value.trim(),steps:document.getElementById('guideSteps').value.split(/\n+/).map(x=>x.trim()).filter(Boolean),notes:document.getElementById('guideNotes').value.trim(),source:document.getElementById('guideSource').value.trim()};if(!g.steps.length){alert('Hãy nhập ít nhất một bước farm.');return}try{const a=readGuides();a.push(g);saveGuides(a);e.target.reset();renderGuideList();renderGuideViewer(g,document.getElementById('sharedGuideViewer'))}catch(err){alert('Không thể lưu. Hãy thử giảm độ dài nội dung.')}});
 document.getElementById('exportGuides').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(readGuides(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='maple-planet-farm-guides.json';a.click();URL.revokeObjectURL(url)});
