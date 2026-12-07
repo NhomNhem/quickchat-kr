@@ -102,6 +102,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
     <button class="tab" data-filter="thanks">Cảm ơn / Buff</button>
     <button class="tab" data-filter="reaction">Phản ứng nhanh</button>
     <button class="tab" data-filter="conversation">Trò chuyện</button>
+    <button class="tab" data-filter="casual">Chat tự nhiên · Slang</button>
     <button class="tab" data-filter="hunting">Tranh bãi săn</button>
     <button class="tab" data-filter="party">Party / Boss</button>
     <button class="tab" data-filter="macro">Macro</button>
@@ -122,6 +123,9 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
   <div class="empty" id="empty">Không tìm thấy câu phù hợp. Thử từ khóa khác nhé.</div>
 
   <aside class="tip">
+    <strong>Ghi chú về slang:</strong> <b>ㄴㄴ</b> = không, <b>ㅇㅋ</b> = OK, <b>ㅎㅇ</b> = hi, <b>ㄱㅅ</b> = cảm ơn. <b>하이여</b> là kiểu chào chat vui vẻ; nếu muốn ngắn và phổ biến hơn có thể dùng <b>ㅎㅇ</b> hoặc <b>하이</b>. <b>한국이요</b> nghĩa là “Hàn Quốc ạ”, chỉ dùng khi câu trả lời đó đúng với bạn.
+    <br><br>
+
     <strong>Mẹo chat trong game:</strong> <b>ㅊㅋ</b> là cách viết tắt của 축하 (chúc mừng), <b>ㄳ</b> là viết tắt của 감사 (cảm ơn), <b>ㅋㅋ</b> biểu thị tiếng cười và <b>ㅠㅠ</b> biểu thị buồn/tiếc. Dùng câu ngắn thường tiện hơn khi đang chơi.
     <br><br>
     <strong>Lưu ý:</strong> Các câu được viết theo phong cách chat game thân thiện. Khi bị hỏi quốc tịch, bạn có thể giữ riêng tư mà không cần nhận mình là người Hàn. Khi bị hỏi về macro, chỉ dùng câu khẳng định không dùng macro nếu điều đó đúng với cách bạn chơi; hãy tuân thủ quy định của Maple Planet.
@@ -222,6 +226,53 @@ const groups = [
   ["잘했어요!","Làm tốt lắm!","Khen người khác"],
   ["다음에 또 같이 해요!","Lần sau lại chơi cùng nhé!","Kết thúc tích cực"]
  ]},
+ {id:"casual",title:"🗨️ Chat tự nhiên · Slang người chơi hay dùng",sub:"Viết tắt và câu ngắn khi đang farm hoặc tán gẫu cùng map. Chọn theo mức độ thân mật.",items:[
+  ["ㄴㄴ","Không / không đâu","Viết tắt của 노노; rất phổ biến, thân mật."],
+  ["ㅇㅋ","OK","Viết tắt chat của 오케이."],
+  ["ㅎㅇ","Hi / chào","Viết tắt của 하이; rất ngắn, thân mật."],
+  ["하이여~","Hello nha~","Kiểu chào chat dễ thương, hơi đùa; không trang trọng."],
+  ["ㄱㅅ","Cảm ơn","Viết tắt của 감사; ngắn và thân mật."],
+  ["ㄳㄳ","Cảm ơn nhiều","Cách viết tắt lặp lại, rất casual."],
+  ["네네 ㅎㅎ","Vâng vâng hehe","Mềm và thân thiện hơn chỉ trả lời 네."],
+  ["넹 ㅎㅎ","Dạ / vâng ạ hehe","Cách viết dễ thương, thân mật; không dùng trong tình huống trang trọng."],
+  ["뭐 하고 있어요?","Bạn đang làm gì vậy?","Tự nhiên, lịch sự vừa phải; hỏi người cùng map."],
+  ["뭐 하세요?","Bạn đang làm gì vậy?","Ngắn hơn, lịch sự; có thể hỏi hoạt động hiện tại."],
+  ["그냥 사냥하고 있어요 ㅋㅋ","Mình chỉ đang farm thôi haha","Câu trả lời tự nhiên khi được hỏi đang làm gì."],
+  ["저도 사냥 중이에요 ㅋㅋ","Mình cũng đang farm đây haha","Khi người kia cũng nói về việc farm."],
+  ["여기서 사냥해요 ㅋㅋ","Mình farm ở đây nè haha","Câu ngắn, tự nhiên khi đang cùng map."],
+  ["아 그냥 구경 중이에요 ㅋㅋ","À mình chỉ đang xem quanh thôi haha","Khi đang đi dạo/không làm gì cụ thể."],
+  ["아무것도 안 해요 ㅋㅋ","Không làm gì cả haha","Trả lời casual."],
+  ["그냥요 ㅋㅋ","Chỉ vậy thôi haha","Câu đáp ngắn khi không có gì đặc biệt."],
+  ["아하 ㅋㅋ","À ha haha","Phản hồi nhẹ khi hiểu ra."],
+  ["오 그렇구나 ㅋㅋ","Ồ, ra là vậy haha","Tỏ ý đang nghe và tiếp chuyện."],
+  ["그러게요 ㅋㅋ","Đúng thật nhỉ haha","Đồng tình tự nhiên."],
+  ["맞아요 ㅋㅋ","Đúng rồi haha","Đồng tình."],
+  ["저도요 ㅋㅋ","Mình cũng vậy haha","Phản hồi ngắn, rất tiện."],
+  ["그런가 봐요 ㅋㅋ","Chắc là vậy haha","Đồng tình nhẹ, không quá chắc chắn."],
+  ["ㅋㅋ 그러네요","Haha đúng nhỉ","Phản hồi thân thiện."],
+  ["오늘 사람 많네요 ㅋㅋ","Hôm nay đông người nhỉ haha","Mở chuyện khi map đông."],
+  ["오늘은 조용하네요 ㅋㅋ","Hôm nay yên ắng nhỉ haha","Mở chuyện khi map vắng."],
+  ["요즘 뭐 하세요?","Dạo này bạn làm gì?","Câu tán gẫu thông dụng, lịch sự vừa phải."],
+  ["레벨 몇이에요?","Bạn level bao nhiêu?","Câu hỏi game tự nhiên."],
+  ["몇 렙이세요?","Bạn mấy cấp rồi?","Cách hỏi ngắn, thường dùng trong game."],
+  ["이 맵 자주 오세요?","Bạn thường đến map này à?","Mở chuyện với người farm cùng map."],
+  ["여기 경험치 괜찮아요?","EXP ở đây ổn không?","Câu hỏi về bãi farm."],
+  ["자리 찾고 계세요?","Bạn đang tìm bãi à?","Hỏi người vừa vào map."],
+  ["저는 여기서 좀 더 사냥할게요 ㅎㅎ","Mình sẽ farm thêm ở đây một lúc nhé hehe","Thông báo nhẹ nhàng."],
+  ["잠깐 자리 비울게요!","Mình rời chỗ một lát nhé!","Khi AFK ngắn."],
+  ["잠수 아니에요 ㅋㅋ 잠깐 왔어요","Mình không AFK đâu haha, chỉ rời đi chút thôi","Dùng khi quay lại sau một lúc."],
+  ["물 마시고 올게요 ㅎㅎ","Mình đi uống nước rồi quay lại nhé hehe","Câu tự nhiên khi rời bàn phím."],
+  ["다시 왔어요 ㅋㅋ","Mình quay lại rồi haha","Khi trở lại map."],
+  ["아직 잘 모르겠어요 ㅠㅠ","Mình vẫn chưa rõ lắm","Thừa nhận chưa biết, nghe tự nhiên."],
+  ["저도 잘 몰라요 ㅋㅋ","Mình cũng không rõ nữa haha","Phản hồi khi không biết câu trả lời."],
+  ["그거 좋네요 ㅋㅋ","Cái đó hay đấy haha","Phản hồi tích cực."],
+  ["재밌겠네요 ㅋㅋ","Nghe có vẻ vui đấy haha","Dùng khi nghe người khác kể."],
+  ["오 축하해요 ㅋㅋ","Ồ, chúc mừng nhé haha","Chúc mừng thân thiện."],
+  ["수고하세요~","Chúc bạn chơi vui / cố lên nhé~","Lời chào thân thiện khi người kia tiếp tục farm."],
+  ["즐메하세요~","Chơi Maple vui nhé~","Cách nói cộng đồng game, thân mật."],
+  ["ㅂㅂ","Bye bye","Viết tắt tạm biệt; casual."],
+  ["바이여~","Bye nha~","Cách chào tạm biệt chat vui vẻ."]
+ ]},
  {id:"macro",title:"🛡️ Khi bị hỏi về macro",sub:"Trả lời bình tĩnh, rõ ràng; chỉ chọn câu đúng với cách bạn đang chơi",items:[
   ["매크로 사용 안 해요.","Mình không dùng macro.","Chỉ dùng nếu đúng sự thật"],
   ["직접 플레이하고 있어요.","Mình đang tự chơi trực tiếp.","Chỉ dùng nếu bạn thật sự tự điều khiển"],
@@ -238,6 +289,7 @@ const groups = [
   ["게임에서 편하게 지내요 ㅎㅎ","Cứ thoải mái chơi game nhé hehe","Giữ cuộc trò chuyện nhẹ nhàng"],
   ["죄송하지만 그런 얘기는 잘 안 해요","Xin lỗi, mình không thường nói về chuyện đó","Từ chối rõ ràng, lịch sự"],
   ["국적은 개인적인 정보라서 공개하고 싶지 않아요.","Quốc tịch là thông tin cá nhân nên mình không muốn chia sẻ.","Trả lời trực tiếp nhưng giữ riêng tư"],
+  ["한국이요","Hàn Quốc ạ","Chỉ là câu trả lời cho câu hỏi về quốc gia; chỉ dùng nếu đúng với bạn, không nên dùng để giả danh."],
   ["그냥 편하게 게임 얘기해요 ㅎㅎ","Cứ thoải mái nói chuyện game thôi nhé hehe.","Chuyển chủ đề về game"],
   ["한국 사람인지보다 게임을 같이 즐기는 게 중요하죠 ㅎㅎ","Quan trọng là cùng vui vẻ chơi game hơn là mình là người nước nào hehe.","Tránh xác nhận hoặc phủ nhận quốc tịch"]
  ]},
