@@ -502,6 +502,31 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  .floating-nav button:nth-child(4){left:49px;top:136px}
 }
 
+
+/* Preserve the leaf artwork's native ratio; no stretching */
+.floating-nav{width:248px;height:169px;right:38px;top:50%;transform:translate(22px,-50%) scale(.76);transform-origin:right center}
+.floating-nav::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ inset:-4px -7px;border:0!important;border-radius:0!important;
+ background:url('./assets/maple-leaf-rotated.svg') center/contain no-repeat!important;
+ box-shadow:none!important;filter:drop-shadow(0 8px 13px rgba(0,0,0,.5));
+}
+.nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)}
+.floating-nav button{z-index:1}
+.floating-nav button:nth-child(1){left:15px;top:69px}
+.floating-nav button:nth-child(2){left:68px;top:24px}
+.floating-nav button:nth-child(3){left:132px;top:26px}
+.floating-nav button:nth-child(4){left:188px;top:69px}
+@media(max-width:680px){
+ .floating-nav{width:214px;height:146px;right:34px;top:50%;transform:translate(17px,-50%) scale(.76)}
+ .floating-nav::before{inset:-4px -6px}
+ .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)}
+ .floating-nav button:nth-child(1){left:10px;top:59px}
+ .floating-nav button:nth-child(2){left:56px;top:20px}
+ .floating-nav button:nth-child(3){left:113px;top:21px}
+ .floating-nav button:nth-child(4){left:163px;top:59px}
+}
+
 </style>
 </head>
 <body>
