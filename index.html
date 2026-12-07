@@ -482,15 +482,12 @@ function activateTool(name){
 }
 const navOrbWrap=document.getElementById('navOrbWrap');
 const navOrbTrigger=document.getElementById('navOrbTrigger');
-navOrbTrigger.addEventListener('click',()=>{
- const opened=navOrbWrap.classList.toggle('open');
+function setNavOpen(opened){
+ navOrbWrap.classList.toggle('open',opened);
  navOrbTrigger.setAttribute('aria-expanded',String(opened));
-});
-document.addEventListener('click',e=>{
- if(!navOrbWrap.contains(e.target)){
-  setNavOpen(false);
- }
-});
+}
+navOrbTrigger.addEventListener('click',()=>setNavOpen(!navOrbWrap.classList.contains('open')));
+document.addEventListener('click',e=>{if(!navOrbWrap.contains(e.target))setNavOpen(false)});
 document.querySelector('.floating-nav').addEventListener('click',e=>{
  const b=e.target.closest('[data-jump]');if(!b)return;
  const name=b.dataset.jump;
@@ -498,12 +495,9 @@ document.querySelector('.floating-nav').addEventListener('click',e=>{
   document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('search').focus({preventScroll:true});
  }else activateTool(name);
- navOrbWrap.classList.remove('open');
- navOrbTrigger.setAttribute('aria-expanded','false');
+ setNavOpen(false);
 });
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){setNavOpen(false)}
-});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setNavOpen(false)});
 document.getElementById('quickDockHead').addEventListener('click',e=>{
  const dock=document.getElementById('quickDock');
  dock.classList.toggle('collapsed');
