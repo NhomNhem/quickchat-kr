@@ -527,6 +527,46 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  .floating-nav button:nth-child(4){left:163px;top:59px}
 }
 
+
+/* Arc layout: horizontal leaf at native 206:140 ratio, icons follow its curved edge */
+.floating-nav{
+ width:206px!important;height:140px!important;
+ right:42px!important;top:50%!important;
+ transform:translate(22px,-50%) scale(.78);
+ transform-origin:right center;
+}
+.floating-nav::before{
+ content:""!important;display:block!important;
+ position:absolute;z-index:0;pointer-events:none;
+ inset:0!important;border:0!important;border-radius:0!important;
+ background-image:url('./assets/maple-leaf-rotated.svg')!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ background-size:contain!important;
+ box-shadow:none!important;
+ filter:drop-shadow(0 7px 11px rgba(0,0,0,.48));
+}
+.nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)}
+.floating-nav button{z-index:1}
+/* four items follow a left-facing semicircle around the orb */
+.floating-nav button:nth-child(1){left:72px!important;top:2px!important}
+.floating-nav button:nth-child(2){left:22px!important;top:34px!important}
+.floating-nav button:nth-child(3){left:22px!important;top:86px!important}
+.floating-nav button:nth-child(4){left:72px!important;top:122px!important}
+@media(max-width:680px){
+ .floating-nav{
+  width:184px!important;height:125px!important;
+  right:37px!important;top:50%!important;
+  transform:translate(17px,-50%) scale(.78);
+ }
+ .floating-nav::before{inset:0!important}
+ .nav-orb-wrap.open .floating-nav{transform:translate(0,-50%) scale(1)}
+ .floating-nav button:nth-child(1){left:64px!important;top:0!important}
+ .floating-nav button:nth-child(2){left:18px!important;top:29px!important}
+ .floating-nav button:nth-child(3){left:18px!important;top:76px!important}
+ .floating-nav button:nth-child(4){left:64px!important;top:109px!important}
+}
+
 </style>
 </head>
 <body>
