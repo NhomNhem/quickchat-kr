@@ -1511,7 +1511,11 @@ itemForm.addEventListener('submit',e=>{
   let parsed;
   try{parsed=new URL(urlText)}catch(e){alert('Link ảnh chưa đúng định dạng. Hãy dán URL đầy đủ bắt đầu bằng https:// hoặc http://');return}
   if(!['http:','https:'].includes(parsed.protocol)){alert('Chỉ chấp nhận link ảnh HTTP hoặc HTTPS.');return}
-  saveItem(parsed.href);return;
+  const probe=new Image();
+  probe.onload=()=>saveItem(parsed.href);
+  probe.onerror=()=>alert('Không tải được ảnh từ link này. Hãy dùng link ảnh trực tiếp, công khai và thử mở được trên trình duyệt.');
+  probe.src=parsed.href;
+  return;
  }
  if(file){
   if(file.size>700000){alert('Ảnh lớn hơn 700 KB. Vui lòng chọn ảnh nhỏ hơn.');return}
