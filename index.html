@@ -704,30 +704,17 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  .nav-orb-trigger img{width:36px!important;height:36px!important}
 }
 
-/* Final single-leaf enforcement: the wrapper must not draw a second plaque. */
-#navOrbWrap{background:none!important;background-image:none!important}
-#navOrbWrap::before,#navOrbWrap::after{
- content:none!important;display:none!important;visibility:hidden!important;
- background:none!important;background-image:none!important;border:0!important;
- box-shadow:none!important;filter:none!important;
-}
-#navOrbWrap .floating-nav{background:none!important;background-image:none!important}
-#navOrbWrap .floating-nav::after{
- content:none!important;display:none!important;background:none!important;
-}
-#navOrbWrap .floating-nav::before{
- content:""!important;display:block!important;visibility:visible!important;
- background:url('./assets/maple-leaf-backing.png?v=abdaebf') center center / 100% 100% no-repeat!important;
-}
-@media(max-width:680px){
- #navOrbWrap{height:350px!important}
-}
 
-/* FINAL NAV BACKING RESET — valid CSS inside <style>; one PNG leaf only. */
-#navOrbWrap,#navOrbWrap.open,#navOrbWrap.quick-open{
+/* Maple Navigator — single transparent PNG backing + fan-out controls */
+#navOrbWrap{
+ position:fixed!important;
+ left:auto!important;right:12px!important;top:0!important;bottom:0!important;
+ width:270px!important;height:min(370px,calc(100vh - 20px))!important;
+ margin:auto 0!important;transform:none!important;
+ z-index:9999!important;overflow:visible!important;
  background:transparent!important;background-image:none!important;
  border:0!important;box-shadow:none!important;filter:none!important;
- overflow:visible!important;clip-path:none!important;mask:none!important;
+ clip-path:none!important;mask:none!important;isolation:isolate!important;
 }
 #navOrbWrap::before,#navOrbWrap::after{
  content:none!important;display:none!important;visibility:hidden!important;
@@ -736,34 +723,120 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
  clip-path:none!important;mask:none!important;
 }
 #navOrbWrap .floating-nav{
- width:210px!important;height:350px!important;
- overflow:visible!important;clip-path:none!important;mask:none!important;
+ position:absolute!important;left:0!important;right:auto!important;
+ top:50%!important;bottom:auto!important;
+ width:210px!important;height:min(350px,calc(100vh - 32px))!important;
+ display:block!important;overflow:visible!important;
+ transform:translate(-16px,-50%) scale(.94)!important;
+ transform-origin:right center!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
  background:transparent!important;background-image:none!important;
- border:0!important;box-shadow:none!important;
-}
-#navOrbWrap .floating-nav::after{
- content:none!important;display:none!important;
- background:none!important;border:0!important;box-shadow:none!important;
-}
-#navOrbWrap .floating-nav::before{
- content:""!important;display:block!important;position:absolute!important;
- z-index:0!important;pointer-events:none!important;
- inset:auto!important;left:-100px!important;top:0!important;
- width:210px!important;height:350px!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;
- background-color:transparent!important;
- background-image:url('./assets/maple-leaf-backing.png?v=abdaebf')!important;
- background-repeat:no-repeat!important;background-position:center center!important;
- background-size:100% 100%!important;transform:none!important;
- filter:drop-shadow(0 7px 10px rgba(0,0,0,.46))!important;
+ clip-path:none!important;mask:none!important;isolation:isolate!important;
+ transition:opacity .28s ease,transform .42s cubic-bezier(.2,.85,.25,1),visibility .28s ease!important;
+ z-index:1!important;
 }
+#navOrbWrap.open .floating-nav{
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform:translate(0,-50%) scale(1)!important;
+}
+#navOrbWrap .floating-nav::before,
+#navOrbWrap .floating-nav::after{
+ content:none!important;display:none!important;visibility:hidden!important;
+ background:none!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;
+}
+#navOrbWrap .nav-leaf-backing{
+ position:absolute!important;display:block!important;
+ left:0!important;top:0!important;width:100%!important;height:100%!important;
+ object-fit:fill!important;object-position:center!important;
+ opacity:0!important;visibility:visible!important;
+ transform:translateX(14px) scale(.88)!important;transform-origin:right center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;pointer-events:none!important;z-index:0!important;
+ filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))!important;
+ transition:opacity .32s ease,transform .54s cubic-bezier(.18,.82,.25,1)!important;
+}
+#navOrbWrap.open .nav-leaf-backing{
+ opacity:1!important;transform:translateX(0) scale(1)!important;
+}
+#navOrbWrap .floating-nav button{
+ position:absolute!important;z-index:2!important;
+ width:46px!important;height:46px!important;padding:6px!important;
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ border:1px solid rgba(232,205,150,.94)!important;border-radius:50%!important;
+ background:radial-gradient(circle at 30% 22%,rgba(91,111,139,.98),rgba(37,52,78,.98) 64%,rgba(18,30,51,.99))!important;
+ box-shadow:0 5px 13px rgba(0,0,0,.36),inset 0 1px 4px rgba(255,255,255,.2),0 0 0 2px rgba(231,195,130,.10)!important;
+ opacity:0!important;
+ transform:translate(126px,145px) scale(.34) rotate(72deg)!important;
+ transform-origin:center!important;
+ transition:opacity .20s ease,transform .48s cubic-bezier(.16,.9,.25,1.18),box-shadow .2s ease,border-color .2s ease!important;
+}
+#navOrbWrap .floating-nav button img{
+ width:31px!important;height:31px!important;object-fit:contain!important;
+ image-rendering:pixelated!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))!important;
+}
+#navOrbWrap.open .floating-nav button{
+ opacity:1!important;transform:translate(0,0) scale(1) rotate(0)!important;
+}
+#navOrbWrap.open .floating-nav button:nth-of-type(1){transition-delay:.08s!important}
+#navOrbWrap.open .floating-nav button:nth-of-type(2){transition-delay:.16s!important}
+#navOrbWrap.open .floating-nav button:nth-of-type(3){transition-delay:.24s!important}
+#navOrbWrap.open .floating-nav button:nth-of-type(4){transition-delay:.32s!important}
+/* Vertical fan path: the middle pair bows outward, the end pair returns toward the orb. */
+#navOrbWrap .floating-nav button:nth-of-type(1){left:66px!important;top:10%!important}
+#navOrbWrap .floating-nav button:nth-of-type(2){left:16px!important;top:30%!important}
+#navOrbWrap .floating-nav button:nth-of-type(3){left:16px!important;top:54%!important}
+#navOrbWrap .floating-nav button:nth-of-type(4){left:66px!important;top:74%!important}
+#navOrbWrap .floating-nav button:hover,
+#navOrbWrap .floating-nav button:focus-visible{
+ border-color:#fff0c7!important;
+ box-shadow:0 0 0 4px rgba(240,207,145,.18),0 8px 18px rgba(0,0,0,.48),inset 0 1px 5px rgba(255,255,255,.24)!important;
+ filter:brightness(1.12)!important;outline:none!important;
+}
+#navOrbWrap .floating-nav button::after{
+ right:calc(100% + 8px)!important;left:auto!important;top:50%!important;
+ transform:translateY(-50%)!important;z-index:4!important;
+ border:1px solid rgba(232,205,150,.8)!important;
+ background:rgba(9,17,30,.96)!important;color:#fff1ce!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.35)!important;
+}
+#navOrbWrap .nav-orb-trigger{
+ position:absolute!important;right:0!important;left:auto!important;
+ top:calc(50% - 33px)!important;width:66px!important;height:66px!important;
+ z-index:4!important;display:grid!important;place-items:center!important;
+ border:2px solid rgba(239,211,158,.98)!important;border-radius:50%!important;
+ overflow:hidden!important;
+ background:radial-gradient(circle at 30% 22%,rgba(161,211,194,.34),transparent 44%),radial-gradient(circle at 50% 40%,#355d65 0%,#263c52 54%,#20263f 100%)!important;
+ box-shadow:0 0 0 4px rgba(218,184,116,.16),0 8px 20px rgba(0,0,0,.46),inset 0 1px 8px rgba(255,255,255,.2)!important;
+ transition:transform .24s ease,box-shadow .24s ease!important;
+}
+#navOrbWrap .nav-orb-trigger img{
+ display:block!important;width:42px!important;height:42px!important;
+ max-width:none!important;object-fit:contain!important;image-rendering:pixelated!important;
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))!important;
+}
+#navOrbWrap .nav-orb-trigger:hover,
+#navOrbWrap.open .nav-orb-trigger{
+ transform:scale(1.06)!important;
+ box-shadow:0 0 0 5px rgba(218,184,116,.21),0 10px 24px rgba(0,0,0,.52),inset 0 1px 9px rgba(255,255,255,.24)!important;
+}
+#navOrbWrap.quick-open .floating-nav{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 @media(max-width:680px){
- #navOrbWrap{width:190px!important;height:350px!important;overflow:visible!important}
- #navOrbWrap .floating-nav{width:210px!important;height:350px!important}
- #navOrbWrap .floating-nav::before{
-  inset:auto!important;left:-100px!important;top:0!important;
-  width:210px!important;height:350px!important;
+ #navOrbWrap{
+  right:6px!important;width:250px!important;
+  height:min(370px,calc(100vh - 16px))!important;
  }
+ #navOrbWrap .floating-nav{width:210px!important;height:min(350px,calc(100vh - 32px))!important}
+ #navOrbWrap .floating-nav button{width:44px!important;height:44px!important}
+ #navOrbWrap .floating-nav button img{width:30px!important;height:30px!important}
+ #navOrbWrap .nav-orb-trigger{width:60px!important;height:60px!important;top:calc(50% - 30px)!important}
+ #navOrbWrap .nav-orb-trigger img{width:38px!important;height:38px!important}
+ #navOrbWrap .floating-nav button::after{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #navOrbWrap .floating-nav,#navOrbWrap .nav-leaf-backing,#navOrbWrap .floating-nav button,
+ #navOrbWrap .nav-orb-trigger{transition:none!important}
 }
 
 </style>
@@ -838,6 +911,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 <div class="nav-orb-wrap" id="navOrbWrap">
  <button class="nav-orb-trigger" id="navOrbTrigger" type="button" aria-label="Mở điều hướng MapleStory" aria-expanded="false" ><img src="https://maplestory.io/api/KMS/384/item/4001126/icon?resize=2" alt="MapleStory in-game Maple Leaf icon"></button>
  <nav class="floating-nav" aria-label="Điều hướng nhanh">
+  <img class="nav-leaf-backing" src="./assets/maple-leaf-backing.png?v=abdaebf" alt="" aria-hidden="true">
   <button type="button" data-jump="quick" data-tip="Quick Chat" aria-label="Quick Chat"><img src="https://maplestory.io/api/KMS/384/item/2000005/icon?resize=2" alt=""></button>
   <button type="button" data-jump="guides" data-tip="Farm Guides" aria-label="Farm Guides"><img src="https://maplestory.io/api/KMS/384/item/2030000/icon?resize=2" alt=""></button>
   <button type="button" data-jump="mapguide" data-tip="Map Guide" aria-label="Map Guide"><img src="https://maplestory.io/api/KMS/384/item/5041000/icon?resize=2" alt=""></button>
