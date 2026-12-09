@@ -63,3 +63,19 @@ New public signups always receive the \`player\` role by default. Never let a pu
 The existing root \`index.html\` and \`assets/\` are untouched. GitHub Pages still serves the legacy website from \`master\`. This React workspace lives under \`web/\` on \`refactor/react-vite\` until the remaining features are migrated and verified.
 
 Next slices: manager review dashboard, correction-request workflow, employee management UI, shift assignment, Farm Guides, Mage Gear Lab, image tools and maple navigation.
+
+
+## GitHub Actions: CI and deploy
+
+The workflow at `.github/workflows/ci-cd.yml` runs automatically when code is pushed to `refactor/react-vite`, when a pull request targets `master`, and when relevant files change. It runs:
+
+1. `npm install`
+2. `npm test` (attendance state-transition unit tests)
+3. `npm run typecheck`
+4. `npm run build`
+
+The existing live website is protected during migration: pushes to `refactor/react-vite` and pull requests only run checks. The Pages artifact is deployed automatically **only after changes reach `master`** and all checks pass. This intentionally makes merging the React migration the production cutover.
+
+One-time repository setup: open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow uses the built files in `web/dist` and the existing Vite base path `/quickchat-kr/`.
+
+You can also run the workflow manually from the Actions tab. Choose the `master` branch to perform a production deploy; running it from another branch only validates the code.
