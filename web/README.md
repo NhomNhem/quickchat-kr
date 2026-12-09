@@ -21,7 +21,7 @@ React + Vite + TypeScript frontend and Supabase backend foundation.
 
 ## Supabase setup
 
-Apply the migration at supabase/migrations/0001_team_workspace.sql in the Supabase SQL Editor or via Supabase CLI. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY locally. Never place a service-role key in a Vite environment variable.
+Apply the migration at supabase/migrations/0001_team_workspace.sql in the Supabase SQL Editor or via Supabase CLI. Configure VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY locally. Use the publishable key (sb_publishable_...) in browser code. Never place a secret key (sb_secret_...) or legacy service_role key in a Vite environment variable.
 
 New signups receive the player role by default. A manager must create an employee row and link its user_id to the auth user before that account can record attendance. Promote trusted managers manually through the Supabase dashboard or a restricted admin workflow; never allow public signup to choose manager/owner roles.
 
