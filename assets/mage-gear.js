@@ -98,7 +98,7 @@ const MAGE_GEAR = [
 const MAGE_ICON_IDS = {
  '피닉스 완드':1372016,'마기코라스':1372009,'다이몬의 완드':1372010,'드래곤 완드':1372032,'리버스 엔릴 티어':1372045,'타임리스 엔릴 티어':1372044,
  '케이그':1382008,'레이든 스태프':1382010,'블루마린':1382035,'드래곤 스태프':1382036,'리버스 에아스 핸드':1382059,'타임리스 에아스 핸드':1382057,'레바테인':1382058,
- '레볼루션 코라스':1382222,'레볼루션 완드':1372188,'레드 스태프':1382226,
+'레볼루션 완드':1372188,'레드 스태프':1382226,
  '그린 크로스햇':1002271,'블루 크로스햇':1002272,'퍼플 크로스햇':1002273,'다크 크로스햇':1002274,
  '녹견랑건':1002363,'청견랑건':1002364,'흑견랑건':1002366,'블루 바르햇':1002399,'레드 바르햇':1002400,'다크 바르햇':1002401,'리버스 코랄':1002791,'타임리스 코랄':1002777,
  '그린 크리시스':1050072,'블루 크리시스':1050073,'다크 크리시스':1050074,'녹견랑포':1050092,'그린 바루나':1050102,'다크 바루나':1050105,'타임리스 미스트 블루':1052156,
@@ -176,7 +176,7 @@ function renderMageGear(){
    icon.onerror=()=>{icon.remove();visual.classList.add('mage-icon-missing');const label=visual.querySelector('.mage-icon-source');if(label)label.textContent='NO ICON'};
    icon.onload=()=>{fallback.remove();visual.classList.add('has-item-icon')};
    visual.append(icon);
-   const iconSource=document.createElement('small');iconSource.className='mage-icon-source';iconSource.textContent='ITEM ICON';visual.append(iconSource);
+   const iconSource=document.createElement('small');iconSource.className='mage-icon-source';iconSource.textContent='MAPLE DB';visual.append(iconSource);
   }else{
    visual.classList.add('mage-icon-missing');
    const missing=document.createElement('small');missing.className='mage-icon-source';missing.textContent='NO ICON';visual.append(missing);
