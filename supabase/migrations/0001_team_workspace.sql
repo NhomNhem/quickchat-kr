@@ -159,7 +159,8 @@ begin
 
   select id into v_employee_id
   from public.employees
-  where user_id = v_user_id and status = 'active';
+  where user_id = v_user_id and status = 'active'
+  for update;
 
   if v_employee_id is null then
     raise exception 'No active employee profile is linked to this account';
@@ -200,7 +201,8 @@ create or replace function public.calculate_pay_amount(
   p_shifts numeric,
   p_units numeric,
   p_bonus numeric default 0,
-  p_deductions numeric default 0
+  p_deductions numeric default 0,
+  p_for_date date default current_date
 )
 returns table (gross_amount numeric, net_amount numeric, currency text, calculation_snapshot jsonb)
 language plpgsql
@@ -222,8 +224,8 @@ begin
   select * into v_rate
   from public.employee_pay_rates
   where employee_id = p_employee_id
-    and effective_from <= current_date
-    and (effective_to is null or effective_to >= current_date)
+    and effective_from <= p_for_date
+    and (effective_to is null or effective_to >= p_for_date)
   order by effective_from desc
   limit 1;
 
@@ -266,6 +268,36 @@ begin
     );
 end;
 $$;
+
+
+
+create or replace function public.approve_payroll_entry(p_entry_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, auth, pg_temp
+as $
+declare
+  v_period_id uuid;
+begin
+  if not public.is_team_manager() then
+    raise exception 'Manager permission required';
+  end if;
+
+  update public.payroll_entries
+  set status = 'approved', approved_by = auth.uid(), approved_at = now()
+  where id = p_entry_id and status in ('draft','review')
+  returning period_id into v_period_id;
+
+  if v_period_id is null then
+    raise exception 'Draft payroll entry not found or already approved';
+  end if;
+
+  update public.payroll_periods
+  set status = 'approved', approved_by = auth.uid(), approved_at = now()
+  where id = v_period_id;
+end;
+$;
 
 alter table public.profiles enable row level security;
 alter table public.employees enable row level security;
@@ -342,5 +374,22 @@ for all to authenticated using (public.is_team_manager()) with check (public.is_
 revoke all on public.attendance_events from anon, authenticated;
 grant select on public.attendance_events to authenticated;
 grant execute on function public.record_attendance(text,text) to authenticated;
-grant execute on function public.calculate_pay_amount(uuid,integer,integer,numeric,numeric,numeric,numeric) to authenticated;
+grant execute on function public.calculate_pay_amount(uuid,integer,integer,numeric,numeric,numeric,numeric,date) to authenticated;
 grant execute on function public.is_team_manager() to authenticated;
+grant execute on function public.approve_payroll_entry(uuid) to authenticated;
+
+
+create table if not exists public.pinned_phrases (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  phrase_key text not null,
+  phrase_text text not null,
+  meaning text not null default '',
+  category text not null default '',
+  created_at timestamptz not null default now(),
+  unique (user_id, phrase_key)
+);
+alter table public.pinned_phrases enable row level security;
+drop policy if exists "users manage own pinned phrases" on public.pinned_phrases;
+create policy "users manage own pinned phrases" on public.pinned_phrases
+for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
