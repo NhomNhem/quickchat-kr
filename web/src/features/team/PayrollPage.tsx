@@ -34,6 +34,7 @@ export function PayrollPage() {
     if (!supabase) return;
     const currentUser = await supabase.auth.getUser();
     if (!currentUser.data.user) return;
+
     const profile = await supabase.from('profiles').select('role').eq('id', currentUser.data.user.id).maybeSingle();
     const manager = profile.data?.role === 'manager' || profile.data?.role === 'owner';
     setIsManager(manager);
@@ -60,6 +61,10 @@ export function PayrollPage() {
   async function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase || !employeeId) return;
+    if (periodEnd < periodStart) {
+      setMessage('Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.');
+      return;
+    }
     setBusy(true); setMessage(''); setSavedEntryId('');
     try {
       const result = await supabase.rpc('calculate_pay_amount', {
@@ -86,9 +91,13 @@ export function PayrollPage() {
     if (!supabase || !calculation || !employeeId) return;
     setBusy(true); setMessage('');
     try {
-      let period = await supabase.from('payroll_periods').select('id')
+      const period = await supabase.from('payroll_periods').select('id,status')
         .eq('period_start', periodStart).eq('period_end', periodEnd).maybeSingle();
       if (period.error) throw period.error;
+      if (period.data && ['approved','paid'].includes(period.data.status)) {
+        throw new Error('Kỳ lương này đã được duyệt hoặc thanh toán, không thể ghi đè.');
+      }
+
       let periodId = period.data?.id;
       if (!periodId) {
         const created = await supabase.from('payroll_periods').insert({
@@ -98,7 +107,15 @@ export function PayrollPage() {
         if (created.error) throw created.error;
         periodId = created.data.id;
       }
-      const saved = await supabase.from('payroll_entries').upsert({
+
+      const existing = await supabase.from('payroll_entries').select('id,status')
+        .eq('period_id', periodId).eq('employee_id', employeeId).maybeSingle();
+      if (existing.error) throw existing.error;
+      if (existing.data && ['approved','paid'].includes(existing.data.status)) {
+        throw new Error('Bảng lương của nhân viên này trong kỳ đã được duyệt hoặc thanh toán.');
+      }
+
+      const record = {
         period_id: periodId, employee_id: employeeId, period_start: periodStart, period_end: periodEnd,
         regular_minutes: Math.round(Number(regularHours) * 60),
         overtime_minutes: Math.round(Number(overtimeHours) * 60),
@@ -106,7 +123,11 @@ export function PayrollPage() {
         bonus_amount: Number(bonus), deductions: Number(deductions),
         gross_amount: calculation.gross_amount, net_amount: calculation.net_amount,
         currency: calculation.currency, calculation_snapshot: calculation.calculation_snapshot, status: 'draft',
-      }, { onConflict: 'period_id,employee_id' }).select('id').single();
+      };
+
+      const saved = existing.data
+        ? await supabase.from('payroll_entries').update(record).eq('id', existing.data.id).select('id').single()
+        : await supabase.from('payroll_entries').insert(record).select('id').single();
       if (saved.error) throw saved.error;
       setSavedEntryId(saved.data.id);
       setMessage('Đã lưu bản nháp. Bản nháp chưa hiển thị với nhân viên.');
@@ -126,7 +147,7 @@ export function PayrollPage() {
     else { setMessage('Đã duyệt và công bố kỳ lương.'); setSavedEntryId(''); await load(); }
   }
 
-  if (!supabase) return <div className="setup-card"><h2>Bảng lương</h2><p>Kết nối Supabase để hiển thị và tính lương. Nhân viên chỉ xem được kỳ đã được duyệt.</p></div>;
+  if (!supabase) return <div className="setup-card"><h2>Bảng lương</h2><p>Kết nối Supabase để hiển thị và tính lương. Nhân viên chỉ xem được kỳ đã được quản lý duyệt.</p></div>;
 
   return (
     <section className="page-stack">
@@ -145,7 +166,11 @@ export function PayrollPage() {
               <label className="form-label">Thưởng<input type="number" min="0" step="1000" value={bonus} onChange={(event) => setBonus(event.target.value)} /></label>
               <label className="form-label">Khấu trừ<input type="number" min="0" step="1000" value={deductions} onChange={(event) => setDeductions(event.target.value)} /></label>
             </div>
-            <div className="attendance-actions"><button className="button button-primary" type="submit" disabled={busy || !employeeId}>Tính thử</button><button className="button" type="button" disabled={busy || !calculation} onClick={() => void saveDraft()}>Lưu bản nháp</button><button className="button button-muted" type="button" disabled={busy || !savedEntryId} onClick={() => void approveDraft()}>Duyệt & công bố</button></div>
+            <div className="attendance-actions">
+              <button className="button button-primary" type="submit" disabled={busy || !employeeId}>Tính thử</button>
+              <button className="button" type="button" disabled={busy || !calculation} onClick={() => void saveDraft()}>Lưu bản nháp</button>
+              <button className="button button-muted" type="button" disabled={busy || !savedEntryId} onClick={() => void approveDraft()}>Duyệt & công bố</button>
+            </div>
           </form>
           {calculation ? <div className="calculation-result"><div><small>TỔNG THU NHẬP</small><strong>{Number(calculation.gross_amount).toLocaleString('vi-VN')} {calculation.currency}</strong></div><div><small>THỰC NHẬN DỰ KIẾN</small><strong>{Number(calculation.net_amount).toLocaleString('vi-VN')} {calculation.currency}</strong></div></div> : null}
           {message ? <p className="form-message" role="status">{message}</p> : null}

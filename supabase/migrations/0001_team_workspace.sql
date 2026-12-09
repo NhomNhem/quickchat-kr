@@ -293,9 +293,17 @@ begin
     raise exception 'Draft payroll entry not found or already approved';
   end if;
 
-  update public.payroll_periods
-  set status = 'approved', approved_by = auth.uid(), approved_at = now()
-  where id = v_period_id;
+  update public.payroll_periods p
+  set status = case
+        when not exists (
+          select 1 from public.payroll_entries e
+          where e.period_id = v_period_id and e.status not in ('approved','paid')
+        ) then 'approved'
+        else 'review'
+      end,
+      approved_by = auth.uid(),
+      approved_at = now()
+  where p.id = v_period_id;
 end;
 $;
 
