@@ -898,6 +898,58 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 @media(max-width:900px){.add-grid{grid-template-columns:1fr 1fr 150px!important}.image-inputs{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}.image-input-hint{grid-column:1/-1}}
 @media(max-width:600px){.add-item-form{padding:13px!important}.add-grid{grid-template-columns:1fr!important}.image-inputs{grid-column:auto;grid-template-columns:1fr}.image-input-hint{grid-column:auto}.add-item-heading{align-items:flex-start}.add-item-actions{align-items:flex-start;flex-direction:column}.item-card{gap:10px!important}.item-card .item-thumb{width:54px!important;height:54px!important}}
 
+
+/* Mage Gear Lab */
+.mage-gear-lab{margin:18px 0 22px;padding:18px;border:1px solid rgba(108,129,169,.34);border-radius:20px;background:linear-gradient(145deg,rgba(21,33,55,.98),rgba(12,22,39,.98));box-shadow:0 16px 42px rgba(0,0,0,.18)}
+.mage-lab-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}
+.mage-lab-kicker{color:#a99fff;font-size:9px;font-weight:900;letter-spacing:.14em}
+.mage-lab-heading h4{font-size:22px;color:#f3e7c8;margin:4px 0}
+.mage-lab-heading p{font-size:12px;color:#aebdd4;margin:0;max-width:650px}
+.mage-lab-version{flex:none;padding:6px 9px;border:1px solid rgba(217,190,138,.26);border-radius:99px;color:#dbc89e;background:rgba(152,119,59,.1);font-size:9px;font-weight:800;letter-spacing:.08em}
+.mage-build-priority{padding:13px 14px;border:1px solid rgba(127,144,184,.22);border-radius:14px;background:rgba(7,16,30,.42);margin-bottom:14px}
+.mage-build-priority>strong{display:block;font-size:12px;color:#d7d0ff;margin-bottom:9px}
+.mage-priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mage-priority-grid>div{display:grid;gap:3px;padding:9px 10px;border-radius:10px;background:rgba(48,62,91,.34)}
+.mage-priority-grid b{font-size:11px;color:#e8edff}
+.mage-priority-grid span{font-size:10px;line-height:1.45;color:#9fadc7}
+.mage-gear-controls{display:grid;grid-template-columns:minmax(240px,1fr) 190px 205px;gap:8px;margin:13px 0}
+.mage-gear-controls select,.mage-gear-search{height:42px;min-width:0;border:1px solid #344665;border-radius:11px;background:#0a1528;color:#e5edff}
+.mage-gear-controls select{padding:0 10px;font-size:11px}
+.mage-gear-search{display:flex;align-items:center;gap:8px;padding:0 11px}
+.mage-gear-search>span{font-size:18px;color:#a99fff}
+.mage-gear-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eff4ff;font:inherit;font-size:11px}
+.mage-gear-search input::placeholder{color:#71839f}
+.mage-gear-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.mage-gear-tabs button{flex:none;border:1px solid #354461;border-radius:999px;background:#111d31;color:#aebbd1;padding:7px 11px;font-size:10px;font-weight:800;cursor:pointer;transition:.16s}
+.mage-gear-tabs button:hover{border-color:#9285ff;color:#f1edff}
+.mage-gear-tabs button.active{border-color:#8d80ef;background:linear-gradient(135deg,#514a98,#344c73);color:#fff;box-shadow:0 4px 14px rgba(103,91,207,.2)}
+.mage-gear-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0 10px}
+.mage-gear-result-head b{font-size:11px;color:#e8d9b7}
+.mage-gear-result-head span{font-size:10px;color:#8294b0;text-align:right}
+.mage-gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mage-gear-card{min-width:0;display:flex;flex-direction:column;padding:12px;border:1px solid rgba(83,106,143,.38);border-radius:14px;background:linear-gradient(145deg,rgba(28,43,68,.95),rgba(17,29,48,.97));transition:transform .18s,border-color .18s,box-shadow .18s}
+.mage-gear-card:hover{transform:translateY(-2px);border-color:rgba(172,156,255,.6);box-shadow:0 9px 22px rgba(0,0,0,.18)}
+.mage-gear-card-top{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.mage-level{font-size:10px;font-weight:900;color:#f4dda7;background:rgba(154,119,55,.16);border:1px solid rgba(223,187,121,.27);border-radius:7px;padding:4px 7px}
+.mage-slot-tag{font-size:9px;color:#bcb3ff;background:rgba(115,101,206,.12);border:1px solid rgba(139,124,255,.22);border-radius:7px;padding:4px 7px}
+.mage-gear-card h5{font-size:14px;line-height:1.35;color:#f1f4fb;margin:9px 0 6px;overflow-wrap:anywhere}
+.mage-stats{font-size:11px;line-height:1.5;font-weight:800;color:#9fe1d1;margin:0 0 8px}
+.mage-drop{display:grid;gap:3px;padding-top:8px;border-top:1px solid rgba(125,145,180,.15)}
+.mage-drop b{font-size:9px;color:#91a4c1;text-transform:uppercase;letter-spacing:.06em}
+.mage-drop span{font-size:10px;line-height:1.45;color:#bdc9dc}
+.mage-gear-note{font-size:10px;line-height:1.45;color:#e2c58c;margin:8px 0 0;padding:7px 8px;border-left:2px solid rgba(223,177,101,.65);background:rgba(160,117,49,.08);border-radius:0 7px 7px 0}
+.mage-db-link{margin-top:auto;padding-top:10px;font-size:10px;font-weight:800;color:#b8c4ff;text-decoration:none}
+.mage-db-link:hover{color:#fff;text-decoration:underline}
+.mage-empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed #455575;border-radius:12px;color:#9eacc5;font-size:12px}
+.mage-gear-footnotes{margin-top:13px;padding:11px 12px;border-radius:12px;background:rgba(7,15,28,.48);border:1px solid rgba(93,112,148,.18)}
+.mage-gear-footnotes p{font-size:10px;line-height:1.55;color:#94a5bf;margin:0 0 7px}
+.mage-gear-footnotes p b{color:#d6c69f}
+.mage-source-links{display:flex;gap:8px 13px;flex-wrap:wrap;margin-top:9px}
+.mage-source-links a{font-size:10px;color:#aebaff;text-decoration:none}
+.mage-source-links a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.mage-gear-controls{grid-template-columns:minmax(0,1fr) 1fr}.mage-gear-search{grid-column:1/-1}.mage-gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mage-gear-lab{padding:13px}.mage-lab-heading{flex-direction:column}.mage-priority-grid{grid-template-columns:1fr}.mage-gear-controls{grid-template-columns:1fr}.mage-gear-search{grid-column:auto}.mage-gear-grid{grid-template-columns:1fr}.mage-gear-result-head{align-items:flex-start;flex-direction:column}.mage-gear-result-head span{text-align:left}}
+
 </style>
 </head>
 <body>
@@ -951,7 +1003,19 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 <div><div class="guide-tools"><button class="btn" id="exportGuides" type="button">Xuất JSON</button><label class="btn" for="importGuides" style="cursor:pointer">Nhập JSON</label><input id="importGuides" type="file" accept="application/json,.json" hidden></div><div class="guide-muted">Mẹo: tạo link chia sẻ sau khi lưu. Người nhận có thể xem nội dung và video ngay trên website mà không cần thêm guide vào danh sách cá nhân.</div><div id="guideList" class="guide-list"></div></div>
 </div></section>
 <section class="tool-pane" id="pane-verify"><div class="tool-title"><div><h3>Verification Helper</h3><p>Dịch/tra cứu từ xuất hiện trong yêu cầu xác minh.</p></div></div><div class="verify-warning">Hỗ trợ ngôn ngữ và tra cứu dữ liệu game — không giải CAPTCHA tự động, không lưu đáp án xác minh hay tạo câu trả lời để vượt kiểm tra chống bot. Hãy tự đọc nội dung hiển thị và trả lời theo yêu cầu.</div><label for="verifyInput">Nhập từ hoặc câu tiếng Hàn muốn hiểu</label><div class="inline-search"><input id="verifyInput" placeholder="Ví dụ: 낮은 성벽3 / 그레이 벌쳐 / 티켓"><button class="btn primary" id="verifySearch">Tra cứu</button></div><div id="verifyResult" class="verify-result">Nhập tên map, quái hoặc vật phẩm để xem thông tin tham khảo.</div><div class="lookup-chips"><button data-lookup="낮은 성벽3">낮은 성벽3</button><button data-lookup="그레이 벌쳐">그레이 벌쳐</button><button data-lookup="잿빛성벽 티켓">잿빛성벽 티켓</button><button data-lookup="물도깨비">물도깨비</button></div></section>
-<section class="tool-pane" id="pane-items"><div class="tool-title"><div><h3>Item Book</h3><p>Danh sách vật phẩm hay dùng khi farm. Xem icon, copy đúng tên tiếng Hàn để tìm trong shop/auction.</p></div><span class="section-sub" id="itemCount"></span></div><div class="item-controls"><input id="itemSearch" placeholder="Tìm tên item tiếng Hàn hoặc tiếng Việt..."><select id="itemCategory"><option value="all">Tất cả danh mục</option><option value="equipment">Equipment · 장비</option><option value="consumable">Consumables / Food · 소비</option><option value="quest">Quest Items · 기타 / 퀘스트</option><option value="other">Other · 기타</option></select></div>
+<section class="tool-pane" id="pane-items"><div class="tool-title"><div><h3>Item Book</h3><p>Danh sách vật phẩm hay dùng khi farm. Xem icon, copy đúng tên tiếng Hàn để tìm trong shop/auction.</p></div><span class="section-sub" id="itemCount"></span></div>
+<section class="mage-gear-lab" aria-labelledby="mageGearTitle">
+ <div class="mage-lab-heading"><div><span class="mage-lab-kicker">MAPLE PLANET · MAGE GEAR DATABASE</span><h4 id="mageGearTitle">Mage Gear Lab</h4><p>Tra cứu Wand / Staff, giáp Mage, khiên và phụ kiện theo level, INT, Magic Attack và quái rơi.</p></div><span class="mage-lab-version">KMS CLASSIC · PLANET</span></div>
+ <div class="mage-build-priority"><strong>Thứ tự build nên ưu tiên cho Mage</strong><div class="mage-priority-grid"><div><b>01 · Magic Attack</b><span>Đạt ngưỡng ma lực để hạ quái trong 1 hit / 1확 trước.</span></div><div><b>02 · INT %</b><span>INT% giúp tăng ma lực; so chỉ số thực tế sau khi thay đồ.</span></div><div><b>03 · Mua đồ hoàn chỉnh</b><span>So potential và tổng chỉ số trước khi mua; đừng chỉ nhìn level hoặc %.</span></div></div></div>
+ <div class="mage-gear-controls"><label class="mage-gear-search"><span>⌕</span><input id="mageGearSearch" type="search" placeholder="Tìm tên Hàn, INT, Magic Attack hoặc quái rơi..."></label><select id="mageGearRange" aria-label="Lọc cấp độ"><option value="78-120" selected>Level 78–120 · Gợi ý build</option><option value="all">Tất cả level 30–120</option><option value="78-89">Level 78–89</option><option value="90-105">Level 90–105</option><option value="106-120">Level 106–120</option></select><select id="mageGearSort" aria-label="Sắp xếp trang bị"><option value="level">Sort: Level thấp → cao</option><option value="int">Sort: INT cao → thấp</option><option value="magic">Sort: Magic Attack cao → thấp</option><option value="name">Sort: Tên A → Z</option></select></div>
+ <nav class="mage-gear-tabs" aria-label="Lọc loại trang bị Mage">
+  <button type="button" data-mage-slot="all" class="active" aria-pressed="true">Tất cả</button><button type="button" data-mage-slot="wand" aria-pressed="false">Wand</button><button type="button" data-mage-slot="staff" aria-pressed="false">Staff</button><button type="button" data-mage-slot="hat" aria-pressed="false">Mũ</button><button type="button" data-mage-slot="overall" aria-pressed="false">Áo liền thân</button><button type="button" data-mage-slot="glove" aria-pressed="false">Găng</button><button type="button" data-mage-slot="shoe" aria-pressed="false">Giày</button><button type="button" data-mage-slot="shield" aria-pressed="false">Khiên</button><button type="button" data-mage-slot="accessory" aria-pressed="false">Phụ kiện</button><button type="button" data-mage-slot="special" aria-pressed="false">Đặc biệt</button>
+ </nav>
+ <div class="mage-gear-result-head"><b id="mageGearCount">Đang tải...</b><span>Chọn món để mở DB gốc và kiểm tra thông tin trước khi mua.</span></div>
+ <div id="mageGearGrid" class="mage-gear-grid" aria-live="polite"></div>
+ <div class="mage-gear-footnotes"><p><b>Lưu ý dữ liệu:</b> “정옵” là chỉ số gốc trước cuộn / potential. Một vài món 118–120 có số liệu khác nhau giữa các bảng; ghi chú trên từng thẻ nêu rõ chỗ lệch. Bốn Elemental Staff Lv.103 chỉ được nhắc trong nguồn phụ; chưa xác minh đủ tên và drop trên Planet nên không xếp vào danh sách mua đã xác minh.</p><p><b>Slot cần kiểm tra thêm:</b> Ring (Alchemist Ring), Belt (Yellow / Black Belt), Glasses và Pendant xuất hiện trong guide set Mage, nhưng chưa có đủ chỉ số / drop nhất quán để gắn số liệu giả định.</p><div class="mage-source-links"><a href="https://toolog.tistory.com/12?category=1349172" target="_blank" rel="noopener">Mage Wand / Staff list ↗</a><a href="https://toolog.tistory.com/20" target="_blank" rel="noopener">Mage Armor list ↗</a><a href="https://toolog.tistory.com/15" target="_blank" rel="noopener">Earring / Cape list ↗</a><a href="https://chowayo.com/items/equip?category=weapon&req_job=2&sort=mad" target="_blank" rel="noopener">Mage Weapon DB ↗</a><a href="https://chowayo.com/items/equip?category=armor&req_job=2&req_level=120&sort=req_level" target="_blank" rel="noopener">Mage Level 120 Armor DB ↗</a><a href="https://gongnote.com/planet/info/item-setting/" target="_blank" rel="noopener">Mage Magic Attack / Potential guide ↗</a></div></div>
+</section>
+<div class="item-controls"><input id="itemSearch" placeholder="Tìm tên item tiếng Hàn hoặc tiếng Việt..."><select id="itemCategory"><option value="all">Tất cả danh mục</option><option value="equipment">Equipment · 장비</option><option value="consumable">Consumables / Food · 소비</option><option value="quest">Quest Items · 기타 / 퀘스트</option><option value="other">Other · 기타</option></select></div>
 <form id="addItemForm" class="add-item-form">
  <div class="add-item-heading"><div><strong>＋ Thêm item cá nhân</strong><small>Thêm tên, ghi chú và ảnh để tra cứu nhanh khi chơi</small></div><span class="local-tag">LƯU TRÊN MÁY</span></div>
  <div class="add-grid">
@@ -1530,5 +1594,6 @@ itemForm.addEventListener('submit',e=>{
 clearImagePreview();
 renderItems();
 </script>
+<script src="./assets/mage-gear.js?v=20261209" defer></script>
 </body>
 </html>
