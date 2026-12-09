@@ -8,14 +8,12 @@ on:
     paths:
       - "web/**"
       - "supabase/**"
-      - ".github/workflows/ci-cd.yml"
   pull_request:
     branches:
       - master
     paths:
       - "web/**"
       - "supabase/**"
-      - ".github/workflows/ci-cd.yml"
   workflow_dispatch:
 
 permissions:
