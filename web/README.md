@@ -67,7 +67,7 @@ Next slices: manager review dashboard, correction-request workflow, employee man
 
 ## GitHub Actions: CI and deploy
 
-The workflow at `.github/workflows/ci-cd.yml` runs automatically when code is pushed to `refactor/react-vite`, when a pull request targets `master`, and when relevant files change. It runs:
+The workflow at `.github/workflows/ci-cd.yml` is also installed on the default branch so pull-request checks and manual dispatch are discoverable by GitHub. It runs automatically when code is pushed to `refactor/react-vite`, when a pull request targets `master`, and when relevant files change. It runs:
 
 1. `npm install`
 2. `npm test` (attendance state-transition unit tests)
