@@ -29,6 +29,14 @@ export function PayrollPage() {
   const [deductions, setDeductions] = useState('0');
   const [calculation, setCalculation] = useState<Calculation | null>(null);
   const [savedEntryId, setSavedEntryId] = useState('');
+  const [payBasis, setPayBasis] = useState<'hourly' | 'per_shift' | 'per_unit' | 'fixed_period' | 'mixed'>('hourly');
+  const [currency, setCurrency] = useState('VND');
+  const [hourlyRate, setHourlyRate] = useState('0');
+  const [shiftRate, setShiftRate] = useState('0');
+  const [unitRate, setUnitRate] = useState('0');
+  const [fixedAmount, setFixedAmount] = useState('0');
+  const [overtimeMultiplier, setOvertimeMultiplier] = useState('1.5');
+  const [rateEffectiveFrom, setRateEffectiveFrom] = useState(new Date().toISOString().slice(0, 10));
 
   async function load() {
     if (!supabase) return;
@@ -57,6 +65,28 @@ export function PayrollPage() {
   }
 
   useEffect(() => { void load(); }, []);
+
+
+
+  async function savePayRate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !employeeId) return;
+    setBusy(true); setMessage('');
+    const result = await supabase.from('employee_pay_rates').insert({
+      employee_id: employeeId,
+      pay_basis: payBasis,
+      currency: currency.trim().toUpperCase(),
+      hourly_rate: Number(hourlyRate),
+      shift_rate: Number(shiftRate),
+      unit_rate: Number(unitRate),
+      fixed_period_amount: Number(fixedAmount),
+      overtime_multiplier: Number(overtimeMultiplier),
+      effective_from: rateEffectiveFrom,
+    });
+    setBusy(false);
+    if (result.error) setMessage(result.error.message);
+    else setMessage('Đã lưu mức lương mới. Mức này được áp dụng theo ngày hiệu lực, các bản ghi mức cũ vẫn được giữ.');
+  }
 
   async function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -154,6 +184,23 @@ export function PayrollPage() {
       {isManager ? (
         <section className="content-section">
           <div className="section-heading page-heading"><div><h2>Công cụ tính lương · Quản lý</h2><p>Chọn nhân viên, nhập số công đã xác minh và tính trên database.</p></div><span>MANAGER ONLY</span></div>
+
+          <form className="add-item-form" onSubmit={(event) => void savePayRate(event)}>
+            <div className="section-heading"><div><h3>Thiết lập mức lương</h3><p>Có thể chọn theo giờ, ca, sản lượng, kỳ cố định hoặc kết hợp.</p></div></div>
+            <div className="form-grid">
+              <label className="form-label">Nhân viên<select required value={employeeId} onChange={(event) => { setEmployeeId(event.target.value); setCalculation(null); }}><option value="">Chọn nhân viên</option>{employees.map((employee) => <option key={employee.id} value={employee.id}>{employee.display_name}{employee.employee_code ? ' · ' + employee.employee_code : ''}</option>)}</select></label>
+              <label className="form-label">Kiểu trả lương<select value={payBasis} onChange={(event) => setPayBasis(event.target.value as typeof payBasis)}><option value="hourly">Theo giờ</option><option value="per_shift">Theo ca</option><option value="per_unit">Theo sản lượng / đơn vị</option><option value="fixed_period">Cố định theo kỳ</option><option value="mixed">Kết hợp nhiều cách</option></select></label>
+              <label className="form-label">Đơn vị tiền tệ<input required maxLength={3} value={currency} onChange={(event) => setCurrency(event.target.value)} /></label>
+              <label className="form-label">Mức theo giờ<input type="number" min="0" step="100" value={hourlyRate} onChange={(event) => setHourlyRate(event.target.value)} /></label>
+              <label className="form-label">Mức theo ca<input type="number" min="0" step="100" value={shiftRate} onChange={(event) => setShiftRate(event.target.value)} /></label>
+              <label className="form-label">Mức theo sản lượng<input type="number" min="0" step="100" value={unitRate} onChange={(event) => setUnitRate(event.target.value)} /></label>
+              <label className="form-label">Mức cố định mỗi kỳ<input type="number" min="0" step="100" value={fixedAmount} onChange={(event) => setFixedAmount(event.target.value)} /></label>
+              <label className="form-label">Hệ số tăng ca<input type="number" min="1" step="0.05" value={overtimeMultiplier} onChange={(event) => setOvertimeMultiplier(event.target.value)} /></label>
+              <label className="form-label">Ngày hiệu lực<input type="date" required value={rateEffectiveFrom} onChange={(event) => setRateEffectiveFrom(event.target.value)} /></label>
+            </div>
+            <button className="button" type="submit" disabled={busy || !employeeId}>Lưu mức lương</button>
+          </form>
+
           <form className="add-item-form" onSubmit={(event) => void calculate(event)}>
             <div className="form-grid">
               <label className="form-label">Nhân viên<select required value={employeeId} onChange={(event) => { setEmployeeId(event.target.value); setCalculation(null); }}><option value="">Chọn nhân viên</option>{employees.map((employee) => <option key={employee.id} value={employee.id}>{employee.display_name}{employee.employee_code ? ' · ' + employee.employee_code : ''}</option>)}</select></label>

@@ -12,7 +12,15 @@ const categoryOptions: { value: 'all' | ItemCategory; label: string }[] = [
 function readCustomItems(): ItemRecord[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    return Array.isArray(parsed) ? parsed as ItemRecord[] : [];
+    if (!Array.isArray(parsed)) return [];
+    let changed = false;
+    const migrated = (parsed as ItemRecord[]).map((item, index) => {
+      if (item._localId) return item;
+      changed = true;
+      return { ...item, _localId: 'legacy-' + index + '-' + Date.now().toString(36) };
+    });
+    if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
   } catch { return []; }
 }
 
@@ -32,9 +40,12 @@ export function ItemBookPage() {
   }), [category, customItems, query]);
 
   function persist(items: ItemRecord[]) {
-    setCustomItems(items);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-    catch { window.alert('Bộ nhớ trình duyệt đầy. Hãy dùng ảnh nhỏ hơn hoặc xóa bớt item cá nhân.'); }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      setCustomItems(items);
+    } catch {
+      window.alert('Bộ nhớ trình duyệt đầy. Hãy dùng ảnh nhỏ hơn hoặc xóa bớt item cá nhân.');
+    }
   }
 
   function addItem(event: FormEvent<HTMLFormElement>) {

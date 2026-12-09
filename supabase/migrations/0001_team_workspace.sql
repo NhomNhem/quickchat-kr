@@ -98,6 +98,8 @@ create table if not exists public.payroll_periods (
   created_at timestamptz not null default now(),
   check (period_end >= period_start)
 );
+create unique index if not exists payroll_periods_dates_unique
+  on public.payroll_periods (period_start, period_end);
 
 create table if not exists public.payroll_entries (
   id uuid primary key default gen_random_uuid(),
@@ -217,7 +219,8 @@ begin
     raise exception 'Manager permission required';
   end if;
 
-  if p_regular_minutes < 0 or p_overtime_minutes < 0 or p_shifts < 0 or p_units < 0 then
+  if p_regular_minutes < 0 or p_overtime_minutes < 0 or p_shifts < 0 or p_units < 0
+     or coalesce(p_bonus,0) < 0 or coalesce(p_deductions,0) < 0 then
     raise exception 'Work quantities cannot be negative';
   end if;
 

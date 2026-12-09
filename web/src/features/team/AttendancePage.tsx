@@ -71,7 +71,7 @@ export function AttendancePage() {
 
   if (!supabase) return <SetupNotice />;
 
-  const latest = events.find((event) => !isManager || event.employees?.display_name === undefined)?.event_type;
+  const latest = isManager ? undefined : events[0]?.event_type;
 
   return (
     <section className="page-stack">
