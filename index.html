@@ -899,6 +899,30 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 @media(max-width:600px){.add-item-form{padding:13px!important}.add-grid{grid-template-columns:1fr!important}.image-inputs{grid-column:auto;grid-template-columns:1fr}.image-input-hint{grid-column:auto}.add-item-heading{align-items:flex-start}.add-item-actions{align-items:flex-start;flex-direction:column}.item-card{gap:10px!important}.item-card .item-thumb{width:54px!important;height:54px!important}}
 
 
+
+/* Mage Gear item thumbnails */
+.mage-gear-main{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0 9px}
+.mage-gear-visual{
+ position:relative;width:70px;height:70px;flex:none;display:grid;place-items:center;
+ overflow:hidden;border:1px solid rgba(167,186,218,.25);border-radius:13px;
+ background:radial-gradient(circle at 45% 38%,rgba(70,91,126,.7),rgba(15,28,48,.96) 72%);
+ box-shadow:inset 0 1px 7px rgba(255,255,255,.06),0 5px 12px rgba(0,0,0,.18);
+}
+.mage-item-icon{display:block;width:52px;height:52px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));transition:transform .2s ease}
+.mage-gear-card:hover .mage-item-icon{transform:scale(1.09)}
+.mage-icon-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:31px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.mage-gear-visual.has-item-icon .mage-icon-fallback{display:none}
+.mage-gear-visual.mage-icon-missing{background:radial-gradient(circle,rgba(54,72,101,.72),rgba(15,28,48,.96))}
+.mage-icon-source{position:absolute;right:4px;bottom:3px;padding:2px 4px;border-radius:4px;background:rgba(6,12,22,.78);font-size:7px;font-weight:900;letter-spacing:.04em;color:#9fddcb}
+.mage-gear-info{min-width:0}
+.mage-gear-info h5{margin:0 0 6px!important}
+.mage-gear-info .mage-stats{margin:0!important}
+@media(max-width:600px){
+ .mage-gear-main{grid-template-columns:62px minmax(0,1fr);gap:9px}
+ .mage-gear-visual{width:62px;height:62px}
+ .mage-item-icon{width:47px;height:47px}
+}
+
 /* Mage Gear Lab */
 .mage-gear-lab{margin:18px 0 22px;padding:18px;border:1px solid rgba(108,129,169,.34);border-radius:20px;background:linear-gradient(145deg,rgba(21,33,55,.98),rgba(12,22,39,.98));box-shadow:0 16px 42px rgba(0,0,0,.18)}
 .mage-lab-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}
