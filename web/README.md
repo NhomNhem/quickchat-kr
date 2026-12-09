@@ -38,3 +38,19 @@ New signups receive the player role by default. A manager must create an employe
 The existing root index.html and assets are untouched. GitHub Pages still serves the legacy website from master. This React workspace lives under web/ on refactor/react-vite until the remaining features are migrated and verified.
 
 Next slices: manager review dashboard, correction-request workflow, shift assignment, Farm Guides, Mage Gear Lab, image tools and maple navigation.
+
+
+## First owner and employee onboarding
+
+1. Use the Team Workspace signup form to create the first account.
+2. In Supabase SQL Editor, promote that account to owner by replacing the email below and running:
+   
+   update public.profiles
+   set role = 'owner'
+   where id = (select id from auth.users where email = 'owner@example.com');
+
+3. Each staff member creates an account or receives an invited account. In the Supabase Table Editor, create an employees row and set user_id to that Auth user's UUID. Set display_name, employee_code and status = active.
+4. Sign in again as the owner. The employee will now be able to submit attendance. Open the Payroll tab to set a pay basis and rate for that employee.
+5. Enter verified hours, shifts or output in the payroll calculator, calculate a preview, save a draft and approve it only after reviewing the figures.
+
+For the first pilot, payroll inputs are entered by the manager after checking attendance events. Automatic aggregation from clock events, shift assignment, correction approvals and pay-out recording are later milestones.

@@ -279,7 +279,7 @@ returns void
 language plpgsql
 security definer
 set search_path = public, auth, pg_temp
-as $
+as $approve$
 declare
   v_period_id uuid;
 begin
@@ -308,7 +308,7 @@ begin
       approved_at = now()
   where p.id = v_period_id;
 end;
-$;
+$approve$;
 
 alter table public.profiles enable row level security;
 alter table public.employees enable row level security;
