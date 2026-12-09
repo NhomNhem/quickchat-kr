@@ -180,3 +180,4 @@ document.querySelectorAll('[data-mage-slot]').forEach(btn=>{
  $mage(id)?.addEventListener(id==='mageGearSearch'?'input':'change',renderMageGear);
 });
 renderMageGear();
+})();
