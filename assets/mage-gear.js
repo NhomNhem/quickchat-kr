@@ -95,6 +95,16 @@ const MAGE_GEAR = [
 {slot:'accessory',level:120,name:'혼테일의 목걸이',int:7,luk:7,stats:'STR +7 · DEX +7 · INT +7 · LUK +7 · DEF 108',drop:'혼테일',source:'accessories',note:'공용 목걸이. INT +7 포함; 잠재/추옵과 거래 조건은 개별 매물 확인.'},
 {slot:'accessory',level:120,name:'응축된 힘의 결정석',int:5,luk:5,stats:'STR +5 · DEX +5 · INT +5 · LUK +5 · ATK +1',drop:'Chowayo 120제 공용 장신구 검색 결과; 세부 획득처는 아이템 상세 확인',source:'armorDb',note:'공용 장신구. 상세 세부 옵션·획득처 확인 후 구매.'}
 ];
+const MAGE_ICON_IDS = {
+ '피닉스 완드':1372016,'마기코라스':1372009,'다이몬의 완드':1372010,'드래곤 완드':1372032,'리버스 엔릴 티어':1372045,'타임리스 엔릴 티어':1372044,
+ '케이그':1382008,'레이든 스태프':1382010,'블루마린':1382035,'드래곤 스태프':1382036,'리버스 에아스 핸드':1382059,'타임리스 에아스 핸드':1382057,'레바테인':1382058,
+ '레볼루션 코라스':1382222,'레볼루션 완드':1372188,'레드 스태프':1382226,
+ '그린 크로스햇':1002271,'블루 크로스햇':1002272,'퍼플 크로스햇':1002273,'다크 크로스햇':1002274,
+ '녹견랑건':1002363,'청견랑건':1002364,'흑견랑건':1002366,'블루 바르햇':1002399,'레드 바르햇':1002400,'다크 바르햇':1002401,'리버스 코랄':1002791,'타임리스 코랄':1002777,
+ '그린 크리시스':1050072,'블루 크리시스':1050073,'다크 크리시스':1050074,'녹견랑포':1050092,'그린 바루나':1050102,'다크 바루나':1050105,'타임리스 미스트 블루':1052156,
+ '그린 와이즈':1082121,'블루 와이즈':1082122,'다크 와이즈':1082123,'그린 시아르':1082151,'리버스 헤르모사':1082240,'타임리스 헤르모사':1082235,
+ '그린 크리시아슈즈':1072177,'퍼플 크리시아슈즈':1072178,'다크 크리시아슈즈':1072179,'그린 넬리슈즈':1072207
+};
 const MAGE_SLOT_LABELS = {
  all:'Tất cả', wand:'Wand', staff:'Staff', hat:'Mũ', overall:'Áo liền thân',
  glove:'Găng tay', shoe:'Giày', shield:'Khiên', accessory:'Phụ kiện', special:'Biến thể đặc biệt'
@@ -110,6 +120,13 @@ const $mage = id => document.getElementById(id);
 let activeMageSlot = 'all';
 function mageValue(item,key){return Number(item[key]||0)}
 function mageSourceUrl(item){return item.detail||MAGE_GEAR_SOURCE[item.source]||MAGE_GEAR_SOURCE.weapons}
+function mageIconUrl(item){
+ const id=MAGE_ICON_IDS[item.name];
+ return id ? 'https://maplestorydb.wiki/icons/item/'+id+'.png' : '';
+}
+function mageFallbackIcon(slot){
+ return ({wand:'🪄',staff:'🔮',special:'✨',hat:'🎩',overall:'👘',glove:'🧤',shoe:'👢',shield:'🛡️',accessory:'💠'})[slot]||'🎒';
+}
 function mageMatches(item,q){
  if(!q)return true;
  return [item.name,item.slot,item.stats,item.drop,item.note].join(' ').toLowerCase().includes(q);
@@ -149,13 +166,30 @@ function renderMageGear(){
   const lv=document.createElement('span');lv.className='mage-level';lv.textContent='Lv. '+item.level;
   const slot=document.createElement('span');slot.className='mage-slot-tag';slot.textContent=MAGE_SLOT_LABELS[item.slot]||item.slot;
   top.append(lv,slot);
+  const main=document.createElement('div');main.className='mage-gear-main';
+  const visual=document.createElement('div');visual.className='mage-gear-visual';
+  const fallback=document.createElement('span');fallback.className='mage-icon-fallback';fallback.textContent=mageFallbackIcon(item.slot);
+  visual.append(fallback);
+  const iconUrl=mageIconUrl(item);
+  if(iconUrl){
+   const icon=document.createElement('img');icon.className='mage-item-icon';icon.src=iconUrl;icon.alt=item.name+' item icon';icon.loading='lazy';
+   icon.onerror=()=>{icon.remove();visual.classList.add('mage-icon-missing')};
+   icon.onload=()=>{fallback.remove();visual.classList.add('has-item-icon')};
+   visual.append(icon);
+   const iconSource=document.createElement('small');iconSource.className='mage-icon-source';iconSource.textContent='ITEM ICON';visual.append(iconSource);
+  }else{
+   visual.classList.add('mage-icon-missing');
+   const missing=document.createElement('small');missing.className='mage-icon-source';missing.textContent='NO ICON';visual.append(missing);
+  }
+  const info=document.createElement('div');info.className='mage-gear-info';
   const name=document.createElement('h5');name.textContent=item.name;
   const stats=document.createElement('p');stats.className='mage-stats';stats.textContent=item.stats||'Chưa có chỉ số được xác minh';
+  info.append(name,stats);main.append(visual,info);
   const drop=document.createElement('div');drop.className='mage-drop';
   const dropTitle=document.createElement('b');dropTitle.textContent='Nguồn / quái rơi';
   const dropText=document.createElement('span');dropText.textContent=item.drop||'Chưa xác minh nguồn lấy';
   drop.append(dropTitle,dropText);
-  card.append(top,name,stats,drop);
+  card.append(top,main,drop);
   if(item.note){
    const note=document.createElement('p');note.className='mage-gear-note';note.textContent=item.note;card.append(note);
   }
