@@ -127,11 +127,10 @@ function SetupNotice() {
   return (
     <section className="setup-card">
       <h2>Chưa kết nối Supabase</h2>
-      <p>Form chấm công đã có giao diện và luồng gọi RPC, nhưng cần cấu hình project URL, publishable/anon key và chạy migration database trước khi nhận công thật.</p>
+      <p>Form chấm công cần project URL, publishable key và các migration database trước khi nhận công thật.</p>
       <ol>
-        <li>Tạo project Supabase.</li>
-        <li>Chép web/.env.example thành web/.env.local và điền hai biến VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY.</li>
-        <li>Chạy migration trong supabase/migrations/0001_team_workspace.sql.</li>
+        <li>Sao chép <code>web/.env.example</code> thành <code>web/.env.local</code>.</li>
+        <li>Áp dụng lần lượt <code>0001_team_workspace.sql</code> và <code>0002_harden_function_execute.sql</code>.</li>
         <li>Tạo hồ sơ employee và liên kết tài khoản nhân viên trong bảng employees.</li>
       </ol>
     </section>
