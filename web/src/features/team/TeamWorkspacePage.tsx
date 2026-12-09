@@ -21,7 +21,7 @@ export function TeamWorkspacePage() {
 
   async function signOut() { await supabase?.auth.signOut(); }
 
-  if (!isSupabaseConfigured) return <section className="page-stack"><SetupSummary /><AuthPanel /></section>;
+  if (!isSupabaseConfigured) return <section className="page-stack"><SetupSummary /></section>;
   if (!ready) return <div className="empty-state">Đang kiểm tra phiên đăng nhập...</div>;
   if (!session) return <AuthPanel />;
 
@@ -38,5 +38,13 @@ export function TeamWorkspacePage() {
 }
 
 function SetupSummary() {
-  return <section className="setup-card"><h2>Team Workspace · Supabase</h2><p>Phân khu nhân sự đang ở chế độ chờ cấu hình backend. Không sử dụng localStorage để lưu công hoặc lương thật.</p><ul><li>Đăng nhập nhân viên</li><li>Ghi giờ vào ca / nghỉ / kết thúc ca bằng thời gian server</li><li>Nhân viên chỉ xem lịch sử và bảng lương của chính mình</li><li>Quản lý duyệt bảng công và kỳ lương</li></ul></section>;
+  return <section className="setup-card">
+    <h2>Team Workspace · Supabase</h2>
+    <p>Khu vực nhân sự đang chờ cấu hình môi trường. Dữ liệu công và lương chính thức không được lưu trong localStorage.</p>
+    <ul>
+      <li>Sao chép <code>web/.env.example</code> thành <code>web/.env.local</code>.</li>
+      <li>Kiểm tra hai biến <code>VITE_SUPABASE_URL</code> và <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.</li>
+      <li>Khởi động lại Vite sau khi thay đổi biến môi trường.</li>
+    </ul>
+  </section>;
 }
