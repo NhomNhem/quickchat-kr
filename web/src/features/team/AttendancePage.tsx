@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
+import { nextAttendanceActions } from './attendanceFlow.js';
 
 type EventType = 'clock_in' | 'break_start' | 'break_end' | 'clock_out';
 type AttendanceEvent = {
@@ -17,13 +18,6 @@ const labels: Record<EventType, string> = {
   break_end: 'Tiếp tục làm',
   clock_out: 'Kết thúc ca',
 };
-
-function nextActions(last?: EventType): EventType[] {
-  if (!last || last === 'clock_out') return ['clock_in'];
-  if (last === 'clock_in') return ['break_start', 'clock_out'];
-  if (last === 'break_start') return ['break_end'];
-  return ['break_start', 'clock_out'];
-}
 
 export function AttendancePage() {
   const [events, setEvents] = useState<AttendanceEvent[]>([]);
@@ -94,7 +88,7 @@ export function AttendancePage() {
             <textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="Ví dụ: nhận ca farm map Wall 3..." rows={3} />
           </label>
           <div className="attendance-actions">
-            {nextActions(latest).map((action) => (
+            {nextAttendanceActions(latest).map((action) => (
               <button key={action} className={'button ' + (action === 'clock_out' ? 'button-muted' : 'button-primary')} disabled={busy} type="button" onClick={() => void record(action)}>
                 {busy ? 'Đang gửi...' : labels[action]}
               </button>
