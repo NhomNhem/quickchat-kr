@@ -173,7 +173,7 @@ function renderMageGear(){
   const iconUrl=mageIconUrl(item);
   if(iconUrl){
    const icon=document.createElement('img');icon.className='mage-item-icon';icon.src=iconUrl;icon.alt=item.name+' item icon';icon.loading='lazy';
-   icon.onerror=()=>{icon.remove();visual.classList.add('mage-icon-missing')};
+   icon.onerror=()=>{icon.remove();visual.classList.add('mage-icon-missing');const label=visual.querySelector('.mage-icon-source');if(label)label.textContent='NO ICON'};
    icon.onload=()=>{fallback.remove();visual.classList.add('has-item-icon')};
    visual.append(icon);
    const iconSource=document.createElement('small');iconSource.className='mage-icon-source';iconSource.textContent='ITEM ICON';visual.append(iconSource);
